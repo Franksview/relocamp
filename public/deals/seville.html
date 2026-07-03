@@ -550,7 +550,7 @@ function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCa
       const toSafe = (d.to || '').replace(/'/g, '').replace(/[<>"]/g,'');
       const providerSafe = (d.provider || '').replace(/'/g,'').replace(/[<>"]/g,'');
       const rawUrl = (d.url && d.url.startsWith('http'))
-        ? (d.url.includes('imoova.com') ? d.url + (d.url.includes('?') ? '&' : '?') + 'via=relocamp' : d.url)
+        ? (d.url)
         : '/?from=seville';
       const affiliateUrl = safeUrl(rawUrl);
       return `
