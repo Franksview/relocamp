@@ -3430,7 +3430,7 @@ function appendRelocampCrossLink(container, fromCity, dealCount) {
   div.innerHTML = `
     <strong style="color:#1b4332">🗺️ Planning a multi-city adventure from ${cityDisplay}?</strong><br>
     <span style="color:#374151">Relocamp lets you chain multiple relocations into one trip — drive from ${cityDisplay} to your destination, then continue from there.</span>
-    <br><a href="https://relocamp.nl/deals/${fromCity}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:#2d6a4f;font-weight:600;text-decoration:none;" onclick="if(window.trackEvent)trackEvent('relocamp_crosslink_click',{from:'${fromCity}'})">Explore multi-leg trips from ${cityDisplay} on Relocamp →</a>
+    <br><a href="https://relocamp.nl/deals/${fromCity}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:#2d6a4f;font-weight:600;text-decoration:none;" onclick="if(window.trackEvent)trackEvent('relocamp_crosslink_click',{from:'${fromCity}'})">Plan a multi-leg trip on Relocamp →</a>
   `;
   container.appendChild(div);
 }
