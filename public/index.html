@@ -2730,7 +2730,7 @@ const AFFILIATE_LINKS = {
   flixbus: (from, to) => `https://global.flixbus.com/bus-routes/bus-${from.toLowerCase().replace(/\s+/g,'-')}-${to.toLowerCase().replace(/\s+/g,'-')}`,
   kiwi: (from, to) => `https://www.kiwi.com/en/search/results/${encodeURIComponent(from.toLowerCase())}/${encodeURIComponent(to.toLowerCase())}/anytime/no-return`,
   // Camper rentals — Imoova (via=relocamp tracking, live & paying out)
-  imoova: (from, to) => `https://www.imoova.com/en?via=relocamp`,
+  imoova: (from, to) => `https://www.imoova.com/en?via=relocamp&utm_source=movacamper&utm_medium=organic&utm_campaign=search`,
   // Accommodation — Priceline (CJ affiliate, live), Camperdays (Awin, approved NL/UK/ES)
   priceline: (city) => `https://www.jdoqocy.com/click-101710044-12090567?url=${encodeURIComponent('https://www.priceline.com/hotel-deals/' + city.toLowerCase().replace(/\s+/g, '-') + '-hotels')}`,
   camperdays: (city) => `https://www.awin1.com/cread.php?awinmid=52885&awinaffid=1795498&ued=${encodeURIComponent('https://www.camperdays.com')}`,
@@ -3447,7 +3447,7 @@ function renderDealCard(deal, from, to, index) {
       ${details.length > 0 ? `<div class="deal-details">${details.join(' · ')}</div>` : ''}
       <div class="deal-actions">
         <button class="btn-add-trip" data-deal-index="${dealIdx}" title="Plan this leg (you'll book separately)">+ Plan this leg</button>
-        ${deal.url ? `<a href="${deal.url.includes('imoova.com') ? deal.url + (deal.url.includes('?') ? '&' : '?') + 'via=relocamp' : deal.url}" target="_blank" rel="noopener" class="btn-book" onclick="trackEvent('deal_click', { provider: '${(deal.provider || '').replace(/'/g, '')}', from: '${(from || '').replace(/'/g, '')}', to: '${(to || '').replace(/'/g, '')}' })">Book on Imoova →</a>` : ''}
+        ${deal.url ? `<a href="${deal.url}" target="_blank" rel="noopener" class="btn-book" onclick="trackEvent('deal_click', { provider: '${(deal.provider || '').replace(/'/g, '')}', from: '${(from || '').replace(/'/g, '')}', to: '${(to || '').replace(/'/g, '')}' })">Book on Imoova →</a>` : ''}
       </div>
     </div>
   `;
@@ -3982,9 +3982,7 @@ function showBookingPlan() {
     if (perDay && days > 0) { const c = Math.round(perDay * days); totalCost += c; hasPrice = true; costStr = ` · ~€${c}`; }
     else if (perDay) { totalCost += Math.round(perDay * 3); hasPrice = true; costStr = ` · ${leg.price}`; }
 
-    const bookUrl = leg.url
-      ? (leg.url.includes('imoova.com') ? leg.url + (leg.url.includes('?') ? '&' : '?') + 'via=relocamp' : leg.url)
-      : AFFILIATE_LINKS.imoova(from, to);
+    const bookUrl = leg.url || AFFILIATE_LINKS.imoova(from, to);
 
     stepsHtml += `
       <div class="booking-step">
@@ -4213,9 +4211,7 @@ function renderTripPlan() {
     const from = displayCity(leg.from);
     const to = displayCity(leg.to);
     const meta = [leg.provider || 'Imoova', leg.date_range, leg.price].filter(Boolean).join(' · ');
-    const bookUrl = leg.url
-      ? (leg.url.includes('imoova.com') ? leg.url + (leg.url.includes('?') ? '&' : '?') + 'via=relocamp' : leg.url)
-      : AFFILIATE_LINKS.imoova(from, to);
+    const bookUrl = leg.url || AFFILIATE_LINKS.imoova(from, to);
 
     legsHtml += `
       <div class="tp-leg">
