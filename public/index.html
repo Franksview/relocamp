@@ -287,11 +287,12 @@ body {
 }
 
 .map-logo-badge {
-  display: flex;
+  display: none !important; /* redundant with the sidebar logo (home/brand) on all viewports */
   position: fixed;
-  top: 60px;
-  left: 16px;
-  z-index: 100;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5 !important;
   background: none !important;
   background-color: transparent !important;
   backdrop-filter: none !important;
