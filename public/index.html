@@ -2917,13 +2917,14 @@ function initMap() {
     attributionControl: false,
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
+    subdomains: 'abc',
   }).addTo(map);
 
   L.control.zoom({ position: 'topright' }).addTo(map);
   L.control.attribution({ position: 'bottomright', prefix: false })
-    .addAttribution('<a href="https://carto.com">CARTO</a> | <a href="https://osm.org">OSM</a>')
+    .addAttribution('<a href="https://osm.org">OSM</a>')
     .addTo(map);
 
   arcLayers.addTo(map);
@@ -4860,7 +4861,7 @@ initMap();
 function settleMap() { try { map.invalidateSize(); } catch (e) {} }
 [100, 400, 900].forEach(t => setTimeout(settleMap, t));
 window.addEventListener('load', settleMap);
-fetchPopularDepartures().catch(() => initPopularDepartures()); // Fallback if fetch fails
+fetchPopularDepartures(); // already calls initPopularDepartures() internally
 initPopularRoutes();
 renderPopularChips();
 loadSocialProof();
