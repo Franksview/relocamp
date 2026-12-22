@@ -2654,48 +2654,29 @@ const CITY_ALIASES = {
 };
 
 // ─── AFFILIATE LINKS ───
+// Camperdays has one Awin programme per country. Pick it from the visitor's
+// browser language; everyone else gets the English site.
+const CAMPERDAYS_MARKETS = {
+  nl: { mid: 52891, site: 'https://www.camperdays.nl' },
+  de: { mid: 52889, site: 'https://www.camperdays.de' },
+  fr: { mid: 52893, site: 'https://www.camperdays.fr' },
+  es: { mid: 52113, site: 'https://www.camperdays.es' },
+  en: { mid: 52885, site: 'https://www.camperdays.com' },
+};
+const browserLang = () => (navigator.language || 'en').slice(0, 2).toLowerCase();
+const awinUrl = (mid, site) => `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=2818714&ued=${encodeURIComponent(site)}`;
+
 const AFFILIATE_LINKS = {
   // Transport
   trainline: (from, to) => `https://www.thetrainline.com/book/results?origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}`,
   flixbus: (from, to) => `https://global.flixbus.com/bus-routes/bus-${from.toLowerCase().replace(/\s+/g,'-')}-${to.toLowerCase().replace(/\s+/g,'-')}`,
   kiwi: (from, to) => `https://www.kiwi.com/en/search/results/${encodeURIComponent(from.toLowerCase())}/${encodeURIComponent(to.toLowerCase())}/anytime/no-return`,
-  // Camper rentals — Imoova (via=relocamp tracking, live & paying out)
-  imoova: (from, to) => `https://www.imoova.com/en?via=relocamp&utm_source=movacamper&utm_medium=organic&utm_campaign=search`,
   // Accommodation — Priceline (CJ affiliate, live), Camperdays (Awin, approved NL/UK/ES)
   priceline: (city) => `https://www.jdoqocy.com/click-101710044-12090567?url=${encodeURIComponent('https://www.priceline.com/hotel-deals/' + city.toLowerCase().replace(/\s+/g, '-') + '-hotels')}`,
-  camperdays: (city) => `https://www.awin1.com/cread.php?awinmid=52885&awinaffid=2818714&ued=${encodeURIComponent('https://www.camperdays.com')}`,
-  // Booking.com via CJ — approved 12 jun 2026 (FranksView publisher).
-  // 6 regional programs, each with own advertiser ID. Maps city → region;
-  // anything outside the explicit list falls back to Private EMEA (4347392)
-  // as catch-all. UK/FR/BENELUX applications were declined separately but
-  // Private EMEA covers those countries — every EU click still earns 4%.
-  // Mirrors the same helper in Movacamper for consistency.
-  booking: (city) => {
-    const slug = encodeURIComponent(city);
-    const c = (city || '').toLowerCase().trim();
-    const REGIONS = {
-      dach: '4297289', es: '4347393', it: '4347401',
-      nor:  '5095558', cee:'5096493', emea:'4347392',
-    };
-    const CITY_TO_REGION = {
-      munich:'dach', berlin:'dach', hamburg:'dach', frankfurt:'dach', dusseldorf:'dach',
-      cologne:'dach', stuttgart:'dach', leipzig:'dach', dresden:'dach', nuremberg:'dach',
-      bremen:'dach', hannover:'dach', vienna:'dach', salzburg:'dach', innsbruck:'dach',
-      graz:'dach', zurich:'dach', geneva:'dach', bern:'dach', basel:'dach', lucerne:'dach',
-      madrid:'es', barcelona:'es', valencia:'es', seville:'es', malaga:'es', bilbao:'es',
-      alicante:'es', granada:'es', palma:'es', zaragoza:'es', cordoba:'es', murcia:'es',
-      rome:'it', milan:'it', florence:'it', venice:'it', naples:'it', turin:'it',
-      bologna:'it', palermo:'it', verona:'it', genoa:'it', bari:'it', catania:'it', pisa:'it',
-      copenhagen:'nor', stockholm:'nor', oslo:'nor', helsinki:'nor', gothenburg:'nor',
-      malmo:'nor', tromso:'nor', bergen:'nor', reykjavik:'nor', aarhus:'nor', trondheim:'nor',
-      prague:'cee', warsaw:'cee', budapest:'cee', krakow:'cee', bucharest:'cee', sofia:'cee',
-      ljubljana:'cee', bratislava:'cee', riga:'cee', tallinn:'cee', vilnius:'cee',
-      zagreb:'cee', belgrade:'cee', dubrovnik:'cee', split:'cee', wroclaw:'cee', gdansk:'cee',
-    };
-    const advertiserId = REGIONS[CITY_TO_REGION[c] || 'emea'];
-    return `https://www.jdoqocy.com/click-101710044-${advertiserId}?url=${encodeURIComponent('https://www.booking.com/searchresults.html?ss=' + slug)}`;
-  },
-  hostelworld: (city) => `https://www.hostelworld.com/st/hostels/${encodeURIComponent(city.toLowerCase().replace(/\s+/g,'-'))}/`,
+  camperdays: () => { const m = CAMPERDAYS_MARKETS[browserLang()] || CAMPERDAYS_MARKETS.en; return awinUrl(m.mid, m.site); },
+  // Booking.com via CJ (publisher 101710044). The number after it is a CJ *link*
+  // id, not an advertiser id: advertiser ids give a CJ 404 and track nothing.
+  booking: (city) => `https://www.jdoqocy.com/click-101710044-15734870?url=${encodeURIComponent('https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(city || ''))}`,
   // Activities
   getyourguide: (city) => `https://www.getyourguide.com/s/?q=${encodeURIComponent(city)}`,
   tripadvisor: (city) => `https://www.tripadvisor.com/Search?q=${encodeURIComponent(city)}`,
@@ -3147,15 +3128,11 @@ function renderDeals(fromCity, deals) {
                <span class="dead-end-icon">🎫</span>
                <span class="dead-end-text"><strong>Book activities</strong><small>Tours, museums, food — GetYourGuide</small></span>
              </a>
-             <a href="${AFFILIATE_LINKS.priceline(fromDisplay)}" target="_blank" rel="noopener" class="dead-end-link" onclick="if(window.trackEvent)trackEvent('alt_click',{provider:'priceline',from:'${fromCity}'})">
+             <a href="${AFFILIATE_LINKS.booking(fromDisplay)}" target="_blank" rel="noopener" class="dead-end-link" onclick="if(window.trackEvent)trackEvent('alt_click',{provider:'booking',from:'${fromCity}'})">
                <span class="dead-end-icon">🏨</span>
-               <span class="dead-end-text"><strong>Book a hotel</strong><small>Up to 60% off — Priceline Express Deals</small></span>
+               <span class="dead-end-text"><strong>Book a hotel</strong><small>Hotels, hostels, apartments — Booking.com</small></span>
              </a>
-             <a href="${AFFILIATE_LINKS.hostelworld(fromDisplay)}" target="_blank" rel="noopener" class="dead-end-link" onclick="if(window.trackEvent)trackEvent('alt_click',{provider:'hostelworld',from:'${fromCity}'})">
-               <span class="dead-end-icon">🛏️</span>
-               <span class="dead-end-text"><strong>Find a hostel</strong><small>Budget-friendly — Hostelworld</small></span>
-             </a>
-           </div>
+            </div>
          </div>
          <div class="dead-end-divider">— or continue your trip —</div>
          <div class="dead-end-continue-label">Travel to a city with camper deals:</div>`
@@ -3400,7 +3377,7 @@ function renderDealCard(deal, from, to, index) {
       ${details.length > 0 ? `<div class="deal-details">${details.join(' · ')}</div>` : ''}
       <div class="deal-actions">
         <button class="btn-add-trip" data-deal-index="${dealIdx}" title="Plan this leg (you'll book separately)">+ Plan this leg</button>
-        ${deal.url ? `<a href="${deal.url}" target="_blank" rel="noopener" class="btn-book" onclick="trackEvent('deal_click', { provider: '${(deal.provider || '').replace(/'/g, '')}', from: '${(from || '').replace(/'/g, '')}', to: '${(to || '').replace(/'/g, '')}' })">Book on Imoova →</a>` : ''}
+        ${deal.url ? `<a href="${deal.url}" target="_blank" rel="noopener" class="btn-book" onclick="trackEvent('deal_click', { provider: '${(deal.provider || '').replace(/'/g, '')}', from: '${(from || '').replace(/'/g, '')}', to: '${(to || '').replace(/'/g, '')}' })">Book on ${escapeHtml(deal.provider || 'provider site')} →</a>` : ''}
       </div>
     </div>
   `;
@@ -3460,13 +3437,6 @@ function renderCityCard(city) {
             <span class="stay-link-text">
               <span class="stay-link-label">Hotels</span>
               <span class="stay-link-desc">Booking.com — best price guarantee</span>
-            </span>
-          </a>
-          <a href="${AFFILIATE_LINKS.hostelworld(c)}" target="_blank" rel="noopener" class="stay-link">
-            <span class="stay-link-icon">🛏️</span>
-            <span class="stay-link-text">
-              <span class="stay-link-label">Hostels</span>
-              <span class="stay-link-desc">Hostelworld — budget-friendly</span>
             </span>
           </a>
           <a href="${AFFILIATE_LINKS.camperdays(c)}" target="_blank" rel="noopener" class="stay-link">
@@ -3684,19 +3654,11 @@ function chooserExplore(city) {
         </span>
         <span class="nsc-arrow">→</span>
       </a>
-      <a href="${AFFILIATE_LINKS.priceline(cityDisplay)}" target="_blank" rel="noopener" class="nsc-option" onclick="trackEvent('alt_click',{provider:'priceline',from:'${citySafe}'})">
+      <a href="${AFFILIATE_LINKS.booking(cityDisplay)}" target="_blank" rel="noopener" class="nsc-option" onclick="trackEvent('alt_click',{provider:'booking',from:'${citySafe}'})">
         <span class="nsc-icon">🏨</span>
         <span class="nsc-text">
           <strong>Hotels</strong>
-          <small>Priceline — up to 60% off Express Deals</small>
-        </span>
-        <span class="nsc-arrow">→</span>
-      </a>
-      <a href="${AFFILIATE_LINKS.hostelworld(cityDisplay)}" target="_blank" rel="noopener" class="nsc-option" onclick="trackEvent('alt_click',{provider:'hostelworld',from:'${citySafe}'})">
-        <span class="nsc-icon">🛏️</span>
-        <span class="nsc-text">
-          <strong>Hostels</strong>
-          <small>Hostelworld — budget-friendly beds</small>
+          <small>Hotels, hostels, apartments — Booking.com</small>
         </span>
         <span class="nsc-arrow">→</span>
       </a>
@@ -3919,7 +3881,6 @@ function showBookingPlan() {
             <div class="booking-step-links">
               <a href="${AFFILIATE_LINKS.priceline(c)}" target="_blank" rel="noopener" class="booking-link">🏨 Priceline</a>
               <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="noopener" class="booking-link">🏠 Booking.com</a>
-              <a href="${AFFILIATE_LINKS.hostelworld(c)}" target="_blank" rel="noopener" class="booking-link">🛏 Hostelworld</a>
             </div>
           </div>
         </div>`;
@@ -3935,14 +3896,14 @@ function showBookingPlan() {
     if (perDay && days > 0) { const c = Math.round(perDay * days); totalCost += c; hasPrice = true; costStr = ` · ~€${c}`; }
     else if (perDay) { totalCost += Math.round(perDay * 3); hasPrice = true; costStr = ` · ${leg.price}`; }
 
-    const bookUrl = leg.url || AFFILIATE_LINKS.imoova(from, to);
+    const bookUrl = legBookUrl(leg);
 
     stepsHtml += `
       <div class="booking-step">
         <div class="booking-step-num">${stepNum}</div>
         <div class="booking-step-body">
           <div class="booking-step-title">🚐 ${from} → ${to}</div>
-          <div class="booking-step-meta">${leg.provider || 'Imoova'}${leg.date_range ? ' · ' + leg.date_range : ''}${costStr}</div>
+          <div class="booking-step-meta">${legProvider(leg)}${leg.date_range ? ' · ' + leg.date_range : ''}${costStr}</div>
           <a href="${bookUrl}" target="_blank" rel="noopener" class="booking-cta" onclick="if(window.trackEvent)trackEvent('deal_click',{provider:'${(leg.provider||'').replace(/'/g,'')}',from:'${(leg.from||'').replace(/'/g,'')}',to:'${(leg.to||'').replace(/'/g,'')}'})">Book this leg →</a>
         </div>
       </div>`;
@@ -4147,7 +4108,7 @@ function renderTripPlan() {
           <div class="tp-leg-body">
             <div class="tp-leg-route">🏨 ${leg.nights} night${leg.nights !== 1 ? 's' : ''} in ${c}</div>
             <div class="tp-leg-meta">
-              <a href="${AFFILIATE_LINKS.priceline(c)}" target="_blank" rel="noopener" class="tp-leg-book" style="background:var(--sunset);">Book stay</a>
+              <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="noopener" class="tp-leg-book" style="background:var(--sunset);">Book stay</a>
             </div>
           </div>
           <button class="tp-leg-remove" onclick="removeLeg(${i})" title="Remove">✕</button>
@@ -4157,8 +4118,8 @@ function renderTripPlan() {
 
     const from = displayCity(leg.from);
     const to = displayCity(leg.to);
-    const meta = [leg.provider || 'Imoova', leg.date_range, leg.price].filter(Boolean).join(' · ');
-    const bookUrl = leg.url || AFFILIATE_LINKS.imoova(from, to);
+    const meta = [legProvider(leg), leg.date_range, leg.price].filter(Boolean).join(' · ');
+    const bookUrl = legBookUrl(leg);
 
     legsHtml += `
       <div class="tp-leg">
@@ -4167,7 +4128,7 @@ function renderTripPlan() {
           <div class="tp-leg-route">🚐 ${from} → ${to}</div>
           <div class="tp-leg-meta">${meta}</div>
           <a href="${bookUrl}" target="_blank" rel="noopener" class="tp-leg-book"
-             onclick="if(window.trackEvent)trackEvent('deal_click',{provider:'${(leg.provider||'').replace(/'/g,'')}',from:'${(leg.from||'').replace(/'/g,'')}',to:'${(leg.to||'').replace(/'/g,'')}'})">🔒 Book on ${leg.provider || 'Imoova'} →</a>
+             onclick="if(window.trackEvent)trackEvent('deal_click',{provider:'${(leg.provider||'').replace(/'/g,'')}',from:'${(leg.from||'').replace(/'/g,'')}',to:'${(leg.to||'').replace(/'/g,'')}'})">🔒 Book on ${legProvider(leg)} →</a>
         </div>
         <button class="tp-leg-remove" onclick="removeLeg(${i})" title="Remove">✕</button>
       </div>`;
@@ -4684,6 +4645,18 @@ function formatTotalCost(priceStr, days) {
 function cleanCity(name) {
   if (!name) return '';
   return name.split(/[\s-]+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+}
+
+// Imoova may not be promoted on this site. Trips saved in localStorage before it
+// was removed can still hold Imoova legs, so point those to a new deal search on Movacamper.
+function isImoovaLeg(leg) {
+  return /imoova/i.test((leg.url || '') + ' ' + (leg.provider || ''));
+}
+function legBookUrl(leg) {
+  return (leg.url && !isImoovaLeg(leg)) ? leg.url : `https://movacamper.com/?from=${encodeURIComponent(leg.from || '')}`;
+}
+function legProvider(leg) {
+  return (leg.provider && !isImoovaLeg(leg)) ? leg.provider : 'Movacamper';
 }
 
 function getProviderClass(provider) {

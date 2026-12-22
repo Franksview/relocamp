@@ -672,7 +672,7 @@ function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCa
     });
     if (!res.ok) throw new Error('fetch failed');
     const data = await res.json();
-    const deals = (data.deals || []).slice(0, 8);
+    const deals = (data.deals || []).filter(d => !/imoova/i.test((d.url || '') + ' ' + (d.provider || ''))).slice(0, 8);
     if (deals.length === 0) {
       el.innerHTML = '<p style="color:var(--stone);text-align:center;">No live deals from ${city.name} right now — check back soon, or <a href="/" style="color:var(--forest);font-weight:600;">browse all deals</a>.</p>';
       return;
@@ -682,7 +682,7 @@ function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCa
       const toSafe = (d.to || '').replace(/'/g, '').replace(/[<>"]/g,'');
       const providerSafe = (d.provider || '').replace(/'/g,'').replace(/[<>"]/g,'');
       const rawUrl = (d.url && d.url.startsWith('http'))
-        ? (d.url.includes('imoova.com') ? d.url + (d.url.includes('?') ? '&' : '?') + 'via=relocamp' : d.url)
+        ? d.url
         : '/?from=${city.slug}';
       const affiliateUrl = safeUrl(rawUrl);
       return \`
