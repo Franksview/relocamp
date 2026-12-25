@@ -2526,7 +2526,7 @@ body {
         <input type="email" id="subEmail" placeholder="your@email.com" required>
         <button type="submit" id="subBtn">Notify me</button>
       </form>
-      <div id="subSuccess" class="sub-success">You're in! 🎉</div>
+      <div id="subSuccess" class="sub-success">Almost there! Check your inbox and click the link to confirm 📬</div>
       <div class="sub-privacy">No spam, unsubscribe anytime.</div>
     </div>
   </div>
@@ -4030,7 +4030,7 @@ const WELCOME_HTML = `
       <input type="email" id="subEmail" placeholder="your@email.com" required>
       <button type="submit" id="subBtn">Notify me</button>
     </form>
-    <div id="subSuccess" class="sub-success">You're in! We'll message you when new deals drop 🎉</div>
+    <div id="subSuccess" class="sub-success">Almost there! Check your inbox and click the link to confirm 📬</div>
     <div class="sub-privacy">No spam, unsubscribe anytime.</div>
   </div>
 `;
@@ -4706,7 +4706,7 @@ async function handleContextualSubscribe(e, city) {
     });
     if (res.ok) {
       const cityName = city && city !== 'any' ? displayCity(city) : '';
-      form.parentElement.innerHTML = `<div style="padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;color:#065f46;font-size:0.85rem;text-align:center;font-weight:600;">You're in! We'll message you when ${cityName || 'new'} deals drop 🎉</div>`;
+      form.parentElement.innerHTML = `<div style="padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;color:#065f46;font-size:0.85rem;text-align:center;font-weight:600;">Almost there! Click the link in your inbox to confirm, and we'll message you when ${cityName || 'new'} deals drop 📬</div>`;
       trackEvent('subscribe', { email: '***', city: city || 'any' });
     }
   } catch (err) {
