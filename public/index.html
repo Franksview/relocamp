@@ -2558,6 +2558,13 @@ const CITY_COORDS = {
   'bonn': {lat:50.7374,lng:7.0982}, 'mannheim': {lat:49.4875,lng:8.4660},
   'essen': {lat:51.4556,lng:7.0116}, 'bochum': {lat:51.4818,lng:7.2162},
   'rostock': {lat:54.0924,lng:12.0991}, 'regensburg': {lat:49.0134,lng:12.1016},
+  'marburg': {lat:50.8021,lng:8.7668}, 'duisburg': {lat:51.4344,lng:6.7623},
+  'würzburg': {lat:49.7913,lng:9.9534}, 'flensburg': {lat:54.7937,lng:9.4470},
+  'mainz': {lat:49.9929,lng:8.2473}, 'erfurt': {lat:50.9848,lng:11.0299},
+  'ulm': {lat:48.4011,lng:9.9876}, 'heidelberg': {lat:49.3988,lng:8.6724},
+  'trier': {lat:49.7490,lng:6.6371}, 'lindau': {lat:47.5460,lng:9.6843},
+  'aachen': {lat:50.7753,lng:6.0839}, 'karlsruhe': {lat:49.0069,lng:8.4037},
+  'lübeck': {lat:53.8655,lng:10.6866},
   // Netherlands
   'amsterdam': {lat:52.3676,lng:4.9041}, 'rotterdam': {lat:51.9244,lng:4.4777},
   'eindhoven': {lat:51.4416,lng:5.4697}, 'utrecht': {lat:52.0907,lng:5.1214},
@@ -2583,12 +2590,14 @@ const CITY_COORDS = {
   'milan': {lat:45.4642,lng:9.1900}, 'rome': {lat:41.9028,lng:12.4964},
   'florence': {lat:43.7696,lng:11.2558}, 'venice': {lat:45.4408,lng:12.3155},
   'naples': {lat:40.8518,lng:14.2681}, 'bologna': {lat:44.4949,lng:11.3426},
+  'turin': {lat:45.0703,lng:7.6869},
   // UK & Ireland
   'london': {lat:51.5074,lng:-0.1278}, 'edinburgh': {lat:55.9533,lng:-3.1883},
   'manchester': {lat:53.4808,lng:-2.2426}, 'dublin': {lat:53.3498,lng:-6.2603},
   'belfast': {lat:54.5973,lng:-5.9301}, 'glasgow': {lat:55.8642,lng:-4.2518},
   // Austria & Switzerland
   'vienna': {lat:48.2082,lng:16.3738}, 'salzburg': {lat:47.8095,lng:13.0550},
+  'graz': {lat:47.0707,lng:15.4395}, 'linz': {lat:48.3069,lng:14.2858},
   'innsbruck': {lat:47.2692,lng:11.4041}, 'zurich': {lat:47.3769,lng:8.5417},
   'geneva': {lat:46.2044,lng:6.1432}, 'bern': {lat:46.9480,lng:7.4474},
   'basel': {lat:47.5596,lng:7.5886},
@@ -2651,6 +2660,10 @@ const CITY_ALIASES = {
   'napoli': 'naples', 'neapel': 'naples',
   'malmö': 'malmo',
   'kraków': 'krakow',
+  'wurzburg': 'würzburg', 'wuerzburg': 'würzburg',
+  'lubeck': 'lübeck', 'luebeck': 'lübeck',
+  'aken': 'aachen',
+  'torino': 'turin', 'turijn': 'turin',
 };
 
 // ─── AFFILIATE LINKS ───
@@ -3249,7 +3262,7 @@ function renderDeals(fromCity, deals) {
     });
 
     // Tooltip on the hover zone
-    const priceStr = cheapest < 999 ? `from €${cheapest}/day` : '';
+    const priceStr = cheapest < 999 ? `from €${cheapest}${isTotalPrice(groups[toKey][0].price) ? ' total' : '/day'}` : '';
     const dateStr = groups[toKey][0].date_range || '';
     arcHover.bindTooltip(`
       <div class="arc-tooltip">
@@ -3890,11 +3903,14 @@ function showBookingPlan() {
 
     const from = displayCity(leg.from);
     const to = displayCity(leg.to);
-    const days = parseDealDays(leg.date_range);
-    const perDay = parseFloat((leg.price || '').replace(/[^0-9.]/g, ''));
+    const cost = legCost(leg);
     let costStr = '';
-    if (perDay && days > 0) { const c = Math.round(perDay * days); totalCost += c; hasPrice = true; costStr = ` · ~€${c}`; }
-    else if (perDay) { totalCost += Math.round(perDay * 3); hasPrice = true; costStr = ` · ${leg.price}`; }
+    if (cost) {
+      totalCost += cost;
+      hasPrice = true;
+      const estimable = !isTotalPrice(leg.price) && parseDealDays(leg.date_range) > 0;
+      costStr = estimable ? ` · ~€${Math.round(cost)}` : ` · ${leg.price}`;
+    }
 
     const bookUrl = legBookUrl(leg);
 
@@ -4154,10 +4170,8 @@ function renderTripPlan() {
   let totalCost = 0;
   let hasPrice = false;
   for (const leg of camperLegs) {
-    const days = parseDealDays(leg.date_range);
-    const perDay = parseFloat((leg.price || '').replace(/[^0-9.]/g, ''));
-    if (perDay && days > 0) { totalCost += perDay * days; hasPrice = true; }
-    else if (perDay) { totalCost += perDay * 3; hasPrice = true; }
+    const cost = legCost(leg);
+    if (cost) { totalCost += cost; hasPrice = true; }
   }
   const costStr = hasPrice && totalCost > 0 ? ` · ~€${Math.round(totalCost)}` : '';
 
@@ -4204,10 +4218,8 @@ function renderTripBar() {
   let totalCost = 0;
   let hasPrice = false;
   for (const leg of camperLegs) {
-    const days = parseDealDays(leg.date_range);
-    const perDay = parseFloat((leg.price || '').replace(/[^0-9.]/g, ''));
-    if (perDay && days > 0) { totalCost += perDay * days; hasPrice = true; }
-    else if (perDay) { totalCost += perDay * 3; hasPrice = true; } // estimate 3 days if no dates
+    const cost = legCost(leg);
+    if (cost) { totalCost += cost; hasPrice = true; }
   }
   if (hasPrice && totalCost > 0) parts.push(`~€${Math.round(totalCost)}`);
   document.getElementById('tripBarSummary').textContent = parts.join(' · ');
@@ -4329,14 +4341,8 @@ function shareTrip() {
   let totalCost = 0;
   let costKnown = false;
   camperLegs.forEach(leg => {
-    const m = (leg.price || '').match(/€([\d.]+)/);
-    const dateMatch = (leg.date_range || '').match(/(\d+)\s*\w*\s*[-–]\s*(\d+)/);
-    if (m && dateMatch) {
-      const perNight = parseFloat(m[1]);
-      const days = Math.max(1, parseInt(dateMatch[2]) - parseInt(dateMatch[1]));
-      totalCost += perNight * days;
-      costKnown = true;
-    }
+    const cost = legCost(leg);
+    if (cost) { totalCost += cost; costKnown = true; }
   });
   const costLine = costKnown ? `€${totalCost.toFixed(0)} total` : '€1/day each';
 
@@ -4635,7 +4641,22 @@ function parseDealDays(dateRange) {
   } catch { return 0; }
 }
 
+// Providers quote either a price per day/night ("€1/day") or one price for the
+// whole trip ("€129 total"). Only the first kind may be multiplied by days.
+function isTotalPrice(priceStr) {
+  return /total/i.test(priceStr || '');
+}
+
+// Cost of one leg in euros, or 0 when unknown. Assumes 3 days for a per-day
+// price without usable dates.
+function legCost(leg) {
+  const amount = parseFloat((leg.price || '').replace(/[^0-9.]/g, ''));
+  if (!amount) return 0;
+  return isTotalPrice(leg.price) ? amount : amount * (parseDealDays(leg.date_range) || 3);
+}
+
 function formatTotalCost(priceStr, days) {
+  if (isTotalPrice(priceStr)) return '';
   const perDay = parseFloat((priceStr || '').replace(/[^0-9.]/g, ''));
   if (!perDay || perDay > 100) return '';
   const total = Math.round(perDay * days);
