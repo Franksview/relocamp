@@ -50,6 +50,7 @@
   .back-home { display: inline-block; margin-top: 32px; color: var(--rust); text-decoration: none; font-weight: 500; }
   .back-home:hover { color: var(--rust-hover); }
 </style>
+<link rel="stylesheet" href="/common.css">
 </head>
 <body>
 
@@ -104,22 +105,10 @@
   <div class="post-meta">March 2026 · 8 min read</div>
 </a>
 
-<a href="/" class="back-home">&larr; Back to Relocamp</a>
+<a href="/" class="back-home">&larr; Back to Relocamp</a> &middot; <a href="/privacy" class="back-home">Privacy</a>
 
 </div>
 
-<script>
-(function() {
-  try { if (localStorage.getItem('movacamper_notrack') === '1') return; } catch(e) {}
-  try {
-    fetch('https://www.movacamper.com/api/track', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ page: location.pathname, referrer: document.referrer || null, source: 'relocamp' }),
-      keepalive: true,
-    }).catch(function() {});
-  } catch(e) {}
-})();
-</script>
+<script src="/common.js"></script>
 </body>
 </html>

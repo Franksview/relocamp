@@ -329,6 +329,7 @@
       }
     }
   </style>
+<link rel="stylesheet" href="/common.css">
 </head>
 <body>
 
@@ -426,6 +427,13 @@
     <p>Instead of juggling five browser tabs comparing prices, you get one view of the complete trip: the campervan leg, the transport connections, estimated costs, and travel times. Pick a relocation, pick your onward transport, and you've got a trip planned in minutes.</p>
     <p>We're building this because we believe cheap travel shouldn't require hours of research. The deals are out there. You just need a better way to find and combine them.</p>
 
+    <div class="more-box">
+      <p class="more-title">Rather pick your own dates?</p>
+      <p class="more-text">A regular camper rental costs more than a relocation, but you choose the dates and the route. Camperdays compares rental companies.</p>
+      <div class="more-links"><a href="https://www.awin1.com/cread.php?awinmid=52885&amp;awinaffid=2818714&amp;ued=https%3A%2F%2Fwww.camperdays.com" data-partner="camperdays" target="_blank" rel="sponsored noopener" class="more-btn">Compare campers on Camperdays &rarr;</a></div>
+      <p class="more-note">Partner link: we may earn a commission if you book, at no extra cost to you. <a href="/privacy#partner-links">More about partner links</a></p>
+    </div>
+
     <div class="faq-section">
       <h2>Frequently asked questions</h2>
 
@@ -461,19 +469,7 @@
     <p>&copy; 2026 Relocamp. Cheap campervans + smart transport = better trips. &middot; <a href="/privacy">Privacy</a></p>
   </footer>
 
-  <script>
-  (function() {
-    try { if (localStorage.getItem('movacamper_notrack') === '1') return; } catch(e) {}
-    try {
-      fetch('https://www.movacamper.com/api/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: location.pathname, referrer: document.referrer || null, source: 'relocamp' }),
-        keepalive: true,
-      }).catch(function() {});
-    } catch(e) {}
-  })();
-  </script>
+  <script src="/common.js"></script>
 
 </body>
 </html>

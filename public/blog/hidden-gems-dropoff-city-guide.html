@@ -293,19 +293,8 @@
     }
   </style>
 
-  <script>
-  (function() {
-    try { if (localStorage.getItem('movacamper_notrack') === '1') return; } catch(e) {}
-    try {
-      fetch('https://www.movacamper.com/api/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: location.pathname, referrer: document.referrer || null, source: 'relocamp' }),
-        keepalive: true,
-      }).catch(function() {});
-    } catch(e) {}
-  })();
-  </script>
+  <script src="/common.js"></script>
+<link rel="stylesheet" href="/common.css">
 </head>
 <body>
 
@@ -368,22 +357,27 @@
       <div class="city-card">
         <h4>Warsaw</h4>
         <p>A city of contrasts — rebuilt old town charm meets edgy Praga district street art. Incredibly affordable, with pierogi stands on every corner and the stunning Lazienki Park for a peaceful afternoon stroll.</p>
+        <p class="more-inline"><a href="https://www.jdoqocy.com/click-101710044-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DWarsaw" data-partner="booking" data-city="Warsaw" target="_blank" rel="sponsored noopener">Stays in Warsaw on Booking.com</a> (partner link)</p>
       </div>
       <div class="city-card">
         <h4>Oslo</h4>
         <p>Skip the expensive restaurants and head to Aker Brygge waterfront or hike up to Ekeberg for panoramic fjord views. The Vigeland sculpture park is free, surreal, and unlike anything you've seen before.</p>
+        <p class="more-inline"><a href="https://www.jdoqocy.com/click-101710044-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DOslo" data-partner="booking" data-city="Oslo" target="_blank" rel="sponsored noopener">Stays in Oslo on Booking.com</a> (partner link)</p>
       </div>
       <div class="city-card">
         <h4>Hamburg</h4>
         <p>Wander the Speicherstadt warehouse district, catch the Sunday Fischmarkt, and explore the gritty-creative energy of St. Pauli and the Schanzenviertel. The Elbe riverfront at sunset is unforgettable.</p>
+        <p class="more-inline"><a href="https://www.jdoqocy.com/click-101710044-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DHamburg" data-partner="booking" data-city="Hamburg" target="_blank" rel="sponsored noopener">Stays in Hamburg on Booking.com</a> (partner link)</p>
       </div>
       <div class="city-card">
         <h4>Naples</h4>
         <p>Chaotic, loud, beautiful. Eat the best pizza of your life for three euros, walk the Spaccanapoli, and take in views of Vesuvius from the waterfront. Naples rewards those who dive in headfirst.</p>
+        <p class="more-inline"><a href="https://www.jdoqocy.com/click-101710044-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DNaples" data-partner="booking" data-city="Naples" target="_blank" rel="sponsored noopener">Stays in Naples on Booking.com</a> (partner link)</p>
       </div>
       <div class="city-card">
         <h4>Faro</h4>
         <p>The gateway to the Algarve that most people skip entirely. Explore the walled old town, walk the Ria Formosa boardwalk, and find an empty beach just a short bus ride away. Relaxed, sunny, and unpretentious.</p>
+        <p class="more-inline"><a href="https://www.jdoqocy.com/click-101710044-15734197?url=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DFaro" data-partner="booking" data-city="Faro" target="_blank" rel="sponsored noopener">Stays in Faro on Booking.com</a> (partner link)</p>
       </div>
     </div>
 
