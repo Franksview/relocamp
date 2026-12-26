@@ -18,6 +18,18 @@ Relocamp is a free web app that lets you plan multi-leg campervan relocation tri
 4. Continue from your destination to find connecting deals
 5. Build a complete multi-leg road trip across Europe
 
+## Live deals per city
+Each page lists the current deals with route, dates and price in the HTML.
+- Munich: https://relocamp.nl/deals/munich
+- Vienna: https://relocamp.nl/deals/vienna
+- Brussels: https://relocamp.nl/deals/brussels
+- Amsterdam: https://relocamp.nl/deals/amsterdam
+- Barcelona: https://relocamp.nl/deals/barcelona
+- Berlin: https://relocamp.nl/deals/berlin
+- Paris: https://relocamp.nl/deals/paris
+- Milan: https://relocamp.nl/deals/milan
+- All cities: https://relocamp.nl/deals
+
 ## Links
 - Trip Planner: https://relocamp.nl
 - Deal Search: https://movacamper.com
