@@ -24,7 +24,7 @@ const CITIES = [
     name: 'Munich',
     country: 'Germany',
     flag: '🇩🇪',
-    intro: 'Munich is the top starting point for campervan relocations in Europe. With rental bases here serving Bavaria, the Alps, and the Mediterranean, you can pick up a campervan for €1/day and drive it to Barcelona, Milan, Vienna, or Lisbon.',
+    intro: 'Munich is the top starting point for campervan relocations in Europe. With rental bases here serving Bavaria, the Alps, and the Mediterranean, you can pick up a campervan and drive it one way to Barcelona, Milan, Vienna, or Lisbon.',
     destinations: ['Barcelona', 'Milan', 'Vienna', 'Hamburg', 'Lisbon', 'Paris'],
   },
   {
@@ -40,7 +40,7 @@ const CITIES = [
     name: 'Amsterdam',
     country: 'Netherlands',
     flag: '🇳🇱',
-    intro: 'Amsterdam is a key departure city for European campervan relocations. From here you can find €1/day deals to Germany, France, Belgium, and deeper into Southern Europe — perfect for backpackers and budget road-trippers.',
+    intro: 'Amsterdam is a key departure city for European campervan relocations. From here you can find one-way deals to Germany, France, Belgium, and deeper into Southern Europe — perfect for backpackers and budget road-trippers.',
     destinations: ['Berlin', 'Paris', 'Brussels', 'Hamburg', 'Frankfurt', 'Barcelona'],
   },
   {
@@ -48,7 +48,7 @@ const CITIES = [
     name: 'Milan',
     country: 'Italy',
     flag: '🇮🇹',
-    intro: 'Milan is the Italian gateway for campervan relocations. Rental companies need vehicles moved from Milan to the Alps, the Adriatic coast, southern Italy, and across the Mediterranean — all bookable from €1/day.',
+    intro: 'Milan is the Italian gateway for campervan relocations. Rental companies need vehicles moved from Milan to the Alps, the Adriatic coast, southern Italy, and across the Mediterranean.',
     destinations: ['Rome', 'Venice', 'Florence', 'Barcelona', 'Munich', 'Nice'],
   },
   {
@@ -56,7 +56,7 @@ const CITIES = [
     name: 'Paris',
     country: 'France',
     flag: '🇫🇷',
-    intro: 'Paris offers regular campervan relocation deals heading to the French Riviera, the Alps, Spain, and the Benelux. For €1/day you can drive a campervan from Paris to Marseille, Barcelona, Amsterdam, or Geneva.',
+    intro: 'Paris offers regular campervan relocation deals heading to the French Riviera, the Alps, Spain, and the Benelux. You can drive a campervan from Paris to Marseille, Barcelona, Amsterdam, or Geneva.',
     destinations: ['Marseille', 'Barcelona', 'Amsterdam', 'Geneva', 'Nice', 'Lyon'],
   },
   {
@@ -64,7 +64,7 @@ const CITIES = [
     name: 'Barcelona',
     country: 'Spain',
     flag: '🇪🇸',
-    intro: 'Barcelona is a key Mediterranean hub for campervan relocations. Because so many travelers fly here and drop off vehicles, rental companies often need them moved north — to France, Germany, or back up the Iberian peninsula — for as little as €1/day.',
+    intro: 'Barcelona is a key Mediterranean hub for campervan relocations. Because so many travelers fly here and drop off vehicles, rental companies often need them moved north — to France, Germany, or back up the Iberian peninsula.',
     destinations: ['Madrid', 'Valencia', 'Paris', 'Lisbon', 'Munich', 'Milan'],
   },
   // Added 2026-06-12 — Imoova inventory analysis showed these as recurring
@@ -74,7 +74,7 @@ const CITIES = [
     name: 'Florence',
     country: 'Italy',
     flag: '🇮🇹',
-    intro: 'Florence has become one of the most reliable departure cities for campervan relocations in Italy. Rental companies regularly need vehicles moved north toward Germany and the Alps, or south toward Rome and the Adriatic coast — often for €1/day with a flexible date window.',
+    intro: 'Florence has become one of the most reliable departure cities for campervan relocations in Italy. Rental companies regularly need vehicles moved north toward Germany and the Alps, or south toward Rome and the Adriatic coast.',
     destinations: ['Rome', 'Milan', 'Venice', 'Munich', 'Barcelona', 'Nice'],
   },
   {
@@ -82,7 +82,7 @@ const CITIES = [
     name: 'Düsseldorf',
     country: 'Germany',
     flag: '🇩🇪',
-    intro: 'Düsseldorf is a steady source of campervan relocation deals heading south into France, Italy, and Spain. With rental fleets concentrated in the Rhine-Ruhr area, one-way drops to Mediterranean cities come up regularly for €1/day.',
+    intro: 'Düsseldorf is a steady source of campervan relocation deals heading south into France, Italy, and Spain. With rental fleets concentrated in the Rhine-Ruhr area, one-way drops to Mediterranean cities come up regularly.',
     destinations: ['Nantes', 'Paris', 'Milan', 'Barcelona', 'Lyon', 'Stuttgart'],
   },
   {
@@ -90,7 +90,7 @@ const CITIES = [
     name: 'Stuttgart',
     country: 'Germany',
     flag: '🇩🇪',
-    intro: 'Stuttgart is a major German departure hub for campervan relocations. Rental companies frequently need vehicles moved across the Alps to Italy, west to France, or onward to the Spanish coast — usually at €1/day with flexible pickup dates.',
+    intro: 'Stuttgart is a major German departure hub for campervan relocations. Rental companies frequently need vehicles moved across the Alps to Italy, west to France, or onward to the Spanish coast.',
     destinations: ['Munich', 'Milan', 'Barcelona', 'Lyon', 'Vienna', 'Paris'],
   },
   // Added 2026-06-14 — HUB_CITIES expanded to 19 based on EXP-017 inventory data.
@@ -100,7 +100,7 @@ const CITIES = [
     name: 'Oslo',
     country: 'Norway',
     flag: '🇳🇴',
-    intro: 'Oslo is the gateway for campervan relocations across Scandinavia. Rental fleets regularly need vehicles moved to Bergen, Tromsø, Stockholm, or down through Denmark and Germany — often at €1/day for adventurous drivers willing to head north.',
+    intro: 'Oslo is the gateway for campervan relocations across Scandinavia. Rental fleets regularly need vehicles moved to Bergen, Tromsø, Stockholm, or down through Denmark and Germany.',
     destinations: ['Bergen', 'Tromso', 'Stockholm', 'Copenhagen', 'Trondheim', 'Stavanger'],
   },
   {
@@ -108,7 +108,7 @@ const CITIES = [
     name: 'Madrid',
     country: 'Spain',
     flag: '🇪🇸',
-    intro: 'Madrid is one of the most active Spanish departure cities for campervan relocations. With rental bases concentrated in the capital, one-way drops to Barcelona, Valencia, the Portuguese coast, or up into France come up regularly for €1/day.',
+    intro: 'Madrid is one of the most active Spanish departure cities for campervan relocations. With rental bases concentrated in the capital, one-way drops to Barcelona, Valencia, the Portuguese coast, or up into France come up regularly.',
     destinations: ['Barcelona', 'Valencia', 'Lisbon', 'Seville', 'Bilbao', 'Porto'],
   },
   {
@@ -116,7 +116,7 @@ const CITIES = [
     name: 'Bari',
     country: 'Italy',
     flag: '🇮🇹',
-    intro: 'Bari is the launchpad for one-way campervan relocations down the Italian boot and across the Adriatic. Vehicles regularly need moving to Rome, Naples, or even onward via ferry — perfect €1/day road trips along Italy\'s southern coast.',
+    intro: 'Bari is the launchpad for one-way campervan relocations down the Italian boot and across the Adriatic. Vehicles regularly need moving to Rome, Naples, or even onward via ferry — perfect one-way road trips along Italy\'s southern coast.',
     destinations: ['Rome', 'Naples', 'Milan', 'Brindisi', 'Catania', 'Athens'],
   },
   {
@@ -124,7 +124,7 @@ const CITIES = [
     name: 'Bologna',
     country: 'Italy',
     flag: '🇮🇹',
-    intro: 'Bologna sits at the crossroads of Italian campervan relocations. Vehicles regularly need to move north to Florence, Venice, or Milan, south to Rome, or across the Alps into Germany — often for €1/day with flexible dates.',
+    intro: 'Bologna sits at the crossroads of Italian campervan relocations. Vehicles regularly need to move north to Florence, Venice, or Milan, south to Rome, or across the Alps into Germany.',
     destinations: ['Florence', 'Milan', 'Venice', 'Rome', 'Verona', 'Munich'],
   },
   {
@@ -132,14 +132,14 @@ const CITIES = [
     name: 'Seville',
     country: 'Spain',
     flag: '🇪🇸',
-    intro: 'Seville is southern Spain\'s key departure hub for campervan relocations. Rental companies need vehicles moved north to Madrid and Barcelona, west to Lisbon, or along the Mediterranean coast — at €1/day with generous date windows.',
+    intro: 'Seville is southern Spain\'s key departure hub for campervan relocations. Rental companies need vehicles moved north to Madrid and Barcelona, west to Lisbon, or along the Mediterranean coast.',
     destinations: ['Madrid', 'Barcelona', 'Lisbon', 'Valencia', 'Malaga', 'Granada'],
   },
 ];
 
 function buildPage(city) {
-  const title = `${city.name} Campervan Relocation Deals · Drive from €1/day | Relocamp`;
-  const description = `Find cheap campervan relocation deals from ${city.name}, ${city.country}. Drive a camper from €1/day to destinations across Europe. Live deals updated daily.`;
+  const title = `${city.name} Campervan Relocation Deals · Live One-Way Trips | Relocamp`;
+  const description = `Find cheap campervan relocation deals from ${city.name}, ${city.country}. Drive a camper one way to destinations across Europe. Live dates and prices.`;
   const url = `https://relocamp.nl/deals/${city.slug}`;
   const canonicalUrl = url;
 
@@ -167,7 +167,7 @@ function buildPage(city) {
             name: `How do campervan relocation deals from ${city.name} work?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as "relocation deals" — you drive the camper from ${city.name} to another city, usually within a set date window, for a symbolic €1/day. You cover fuel, they cover the vehicle.`,
+              text: `Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as "relocation deals" — you drive the camper from ${city.name} to another city, within a set date window, for a low fixed price. You pay for fuel and tolls.`,
             },
           },
           {
@@ -175,7 +175,7 @@ function buildPage(city) {
             name: `How much does a campervan relocation from ${city.name} cost?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Most relocation deals from ${city.name} cost €1/day. Some include a fuel allowance or free ferry crossings. The catch: dates are fixed by the rental company, and you usually have 3–10 days to complete the trip.`,
+              text: `The rental company sets one price for the whole trip, and you see it with each deal. On 26 December 2026 every live deal we checked cost €129 for up to 7 days. Fuel and tolls are extra, and the dates are fixed by the rental company.`,
             },
           },
           {
@@ -596,7 +596,7 @@ footer a { color: var(--forest); }
 <section class="hero">
   <div class="hero-flag">${city.flag}</div>
   <h1>Campervan Relocation Deals from ${city.name}</h1>
-  <p class="hero-sub">Drive a campervan across Europe from <span class="hero-price">€1/day</span>. Live deals departing ${city.name} — updated daily.</p>
+  <p class="hero-sub">Drive a campervan across Europe for a low fixed price. Live deals departing ${city.name} — updated daily.</p>
   <a href="/?from=${city.slug}" class="hero-cta">See live deals from ${city.name} →</a>
 </section>
 
@@ -622,11 +622,11 @@ footer a { color: var(--forest); }
   <div class="faq">
     <details>
       <summary>How do campervan relocation deals from ${city.name} work?</summary>
-      <p>Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as "relocation deals" — you drive the camper from ${city.name} to another city, usually within a set date window, for a symbolic €1/day. You cover fuel, they cover the vehicle.</p>
+      <p>Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as "relocation deals" — you drive the camper from ${city.name} to another city, within a set date window, for a low fixed price. You pay for fuel and tolls.</p>
     </details>
     <details>
       <summary>How much does a campervan relocation from ${city.name} cost?</summary>
-      <p>Most relocation deals from ${city.name} cost €1/day. Some include a fuel allowance or free ferry crossings. The catch: dates are fixed by the rental company, and you usually have 3–10 days to complete the trip.</p>
+      <p>The rental company sets one price for the whole trip, and you see it with each deal. On 26 December 2026 every live deal we checked cost €129 for up to 7 days. Fuel and tolls are extra, and the dates are fixed by the rental company.</p>
     </details>
     <details>
       <summary>Where can I drive a relocation campervan from ${city.name}?</summary>
@@ -638,7 +638,7 @@ footer a { color: var(--forest); }
     </details>
     <details>
       <summary>Can I chain multiple relocations into a trip?</summary>
-      <p>Yes — this is exactly what Relocamp helps you do. Build a multi-leg trip by chaining relocations from ${city.name} to other hub cities. Each leg costs ~€1/day, so a week-long trip across 3 cities can cost under €10 in rental fees.</p>
+      <p>Yes — this is exactly what Relocamp helps you do. Build a multi-leg trip by chaining relocations from ${city.name} to other hub cities. Each leg has its own fixed price, and the planner adds them up for you.</p>
     </details>
   </div>
 
@@ -651,7 +651,7 @@ footer a { color: var(--forest); }
 </main>
 
 <footer>
-  <p><a href="/">Relocamp</a> · Powered by <a href="https://movacamper.com">Movacamper</a> · Campervan relocation deals across Europe</p>
+  <p><a href="/">Relocamp</a> · Powered by <a href="https://movacamper.com">Movacamper</a> · Campervan relocation deals across Europe · <a href="/privacy">Privacy</a></p>
 </footer>
 
 <script>
@@ -689,7 +689,7 @@ function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCa
         <a href="\${escHtml(affiliateUrl)}" target="_blank" rel="noopener" class="deal-card" onclick="if(window.gtag)gtag('event','deal_click',{provider:'\${providerSafe}',from:'${city.slug}',to:'\${toSafe}'})">
           <div class="deal-route">${city.name} → \${escHtml(d.to)}</div>
           <div class="deal-meta">\${escHtml(d.date_range || 'Flexible dates')} · \${escHtml(d.vehicle || 'Campervan')}</div>
-          <div class="deal-price">\${escHtml(d.price || '€1/day')}</div>
+          <div class="deal-price">\${escHtml(d.price || 'See price')}</div>
         </a>
       \`;
     }).join('');
@@ -734,10 +734,10 @@ const indexHtml = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Campervan Relocation Deals by City | Relocamp</title>
-<meta name="description" content="Browse campervan relocation deals by departure city across Europe. From €1/day — live deals from Munich, Berlin, Amsterdam, Paris, and more.">
+<meta name="description" content="Browse campervan relocation deals by departure city across Europe. Live one-way deals from Munich, Berlin, Amsterdam, Paris, and more.">
 <link rel="canonical" href="https://relocamp.nl/deals">
 <meta property="og:title" content="Campervan Relocation Deals by City | Relocamp">
-<meta property="og:description" content="Browse campervan relocation deals by departure city. From €1/day.">
+<meta property="og:description" content="Browse campervan relocation deals by departure city, with live dates and prices.">
 <meta property="og:image" content="https://relocamp.nl/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -786,7 +786,7 @@ footer a { color: var(--forest); }
 </nav>
 <section class="hero">
   <h1>Campervan Relocation Deals by City</h1>
-  <p>Pick your departure city to see live campervan relocation deals from €1/day.</p>
+  <p>Pick your departure city to see live campervan relocation deals.</p>
 </section>
 <div class="grid">
 ${CITIES.map(c => `  <a href="/deals/${c.slug}" class="city-card">
@@ -797,7 +797,7 @@ ${CITIES.map(c => `  <a href="/deals/${c.slug}" class="city-card">
   </a>`).join('\n')}
 </div>
 <footer>
-  <p><a href="/">Relocamp</a> · Campervan relocation deals across Europe</p>
+  <p><a href="/">Relocamp</a> · Campervan relocation deals across Europe · <a href="/privacy">Privacy</a></p>
 </footer>
 </body>
 </html>

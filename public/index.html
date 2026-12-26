@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Relocamp — Campervan Relocation Deals on a Map</title>
-<meta name="description" content="Explore campervan relocation deals across Europe on an interactive map. Build multi-leg trips from €1/day.">
+<meta name="description" content="Explore campervan relocation deals across Europe on an interactive map. See live one-way deals and build a multi-leg trip.">
 <link rel="canonical" href="https://relocamp.nl">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#3d6b5e">
@@ -12,7 +12,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="Relocamp — Plan Multi-Leg Campervan Trips on a Map">
-<meta property="og:description" content="Build cheap campervan road trips across Europe. Chain relocation deals from €1/day on an interactive map.">
+<meta property="og:description" content="Build cheap campervan road trips across Europe. Chain live relocation deals on an interactive map.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://relocamp.nl">
 <meta property="og:image" content="https://relocamp.nl/og-image.png">
@@ -23,7 +23,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Relocamp — Campervan Relocation Trip Planner">
-<meta name="twitter:description" content="Chain cheap campervan relocations into multi-leg European road trips. Interactive map, real deals from €1/day.">
+<meta name="twitter:description" content="Chain cheap campervan relocations into multi-leg European road trips. Interactive map with live deals.">
 <meta name="twitter:image" content="https://relocamp.nl/og-image.png">
 
 <!-- Structured Data -->
@@ -33,7 +33,7 @@
   "@type": "WebApplication",
   "name": "Relocamp",
   "url": "https://relocamp.nl",
-  "description": "Interactive map-based trip planner for campervan relocation deals across Europe. Build multi-leg trips from €1/day.",
+  "description": "Interactive map-based trip planner for campervan relocation deals across Europe. Build multi-leg trips from live one-way deals.",
   "applicationCategory": "TravelApplication",
   "operatingSystem": "Web",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
@@ -666,7 +666,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 8px 16px;
-  background: var(--forest-light, #e6f0ea);
+  background: var(--forest);
   border-bottom: 1px solid var(--sand);
   font-size: 0.82rem;
   color: white;
@@ -674,8 +674,8 @@ body {
 .start-over-bar.visible { display: flex; }
 .start-over-bar button {
   background: transparent;
-  border: 1.5px solid var(--forest);
-  color: var(--forest);
+  border: 1.5px solid white;
+  color: white;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 0.78rem;
@@ -686,8 +686,8 @@ body {
   transition: all var(--transition);
 }
 .start-over-bar button:hover {
-  background: var(--forest);
-  color: white;
+  background: white;
+  color: var(--forest);
 }
 
 .search-input-wrap {
@@ -925,8 +925,6 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(232,115,74,0.35);
 }
-
-.btn-book:hover { border-color: var(--sunset); color: var(--sunset); }
 
 /* ─── TRANSPORT OPTIONS ─── */
 .transport-section {
@@ -1884,8 +1882,11 @@ body {
   }
 
   .welcome-hero {
-    display: none;
+    padding: 10px 16px 12px;
   }
+  .welcome-hero h2 { font-size: 1.35rem; margin-bottom: 2px; }
+  .welcome-hero .hero-price { font-size: 1rem; }
+  .welcome-hero .hero-sub { display: none; }
 
   /* Map fills the screen behind the sheet; one logo (in the sheet header) is enough */
   .map-logo-badge {
@@ -2336,16 +2337,14 @@ body {
   background: var(--sand);
 }
 
-.social-proof {
+.welcome-links {
+  padding: 16px 20px 28px;
   text-align: center;
-  padding: 12px 20px 20px;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--stone);
 }
-
-.social-proof strong {
-  color: var(--forest);
-}
+.welcome-links a, .partner-note a, .sub-privacy a { color: var(--forest); }
+.welcome-links p, .partner-note { font-size: 0.72rem; line-height: 1.5; margin-top: 10px; color: var(--stone); }
 
 /* ─── PROVIDER BADGE ─── */
 .provider-badge {
@@ -2482,20 +2481,19 @@ body {
   <div class="sidebar-content" id="sidebarContent">
     <div class="welcome-hero">
       <h2>Road trips across Europe</h2>
-      <div class="hero-price">from €1/day</div>
+      <div class="hero-price" id="heroPrice">Live one-way campervan deals</div>
       <p class="hero-sub">Companies need campervans moved between cities. You get cheap transportation + freedom to explore. Win-win.</p>
-    </div>
-    <div class="popular-departures" id="popularDepartures">
-      <span class="popular-departures-label">✨ Departing Soon</span>
-      <div id="departureCards"></div>
     </div>
     <div class="search-input-wrap">
       <input type="text" id="searchInput" placeholder="Enter a city to explore deals..." autocomplete="off" aria-label="Search for a city" role="combobox" aria-expanded="false" aria-controls="autocomplete">
       <div class="autocomplete-list" id="autocomplete" role="listbox"></div>
     </div>
-    <div class="welcome-divider">or</div>
+    <div class="popular-departures" id="popularDepartures" hidden>
+      <span class="popular-departures-label">✨ Departing Soon</span>
+      <div id="departureCards"></div>
+    </div>
     <div class="popular-routes" style="padding: 12px 16px;">
-      <span class="popular-routes-label">🗺️ Popular Routes</span>
+      <span class="popular-routes-label">🗺️ Route ideas</span>
       <div class="route-card" onclick="exploreRoute('Amsterdam')">
         <div class="route-emoji">🇪🇺</div>
         <div class="route-text">
@@ -2518,7 +2516,6 @@ body {
         </div>
       </div>
     </div>
-    <div class="social-proof" id="socialProof"></div>
     <div class="subscribe-cta" id="heroSubscribe">
       <h4>Get deal alerts</h4>
       <p>New deals appear daily. We'll email you when something matches your route.</p>
@@ -2527,7 +2524,11 @@ body {
         <button type="submit" id="subBtn">Notify me</button>
       </form>
       <div id="subSuccess" class="sub-success">Almost there! Check your inbox and click the link to confirm 📬</div>
-      <div class="sub-privacy">No spam, unsubscribe anytime.</div>
+      <div class="sub-privacy">No spam, unsubscribe anytime. <a href="/privacy">Privacy</a></div>
+    </div>
+    <div class="welcome-links">
+      <a href="/deals">All cities</a> · <a href="/blog">Blog</a> · <a href="/privacy">Privacy</a>
+      <p>Some links are partner links. If you book through them we may earn a commission, at no extra cost to you. <a href="/privacy#partner-links">Which ones?</a></p>
     </div>
   </div>
 </div>
@@ -2811,15 +2812,50 @@ const _dealStore = [];
 function storeDeal(deal) { _dealStore.push(deal); return _dealStore.length - 1; }
 function getDeal(index) { return _dealStore[index]; }
 
-// ─── POPULAR DEPARTURES ───
-const POPULAR_DEPARTURES = [
-  { from: 'Frankfurt', to: 'Warsaw', price: 1, emoji: '🚐', duration: '8 days' },
-  { from: 'Berlin', to: 'Prague', price: 35, emoji: '🚌', duration: '5 days' },
-  { from: 'Munich', to: 'Vienna', price: 79, emoji: '🚐', duration: '6 days' },
-];
+// ─── DEPARTING SOON (live deals only) ───
+const DEPARTURE_HUBS = ['munich', 'amsterdam', 'vienna', 'barcelona'];
+let departures = [];
 
-function fetchPopularDepartures() {
-  initPopularDepartures();
+// "2026-12-29" from the provider's booking link, or '' when it has none.
+function pickupDate(deal) {
+  try { return new URL(deal.url).searchParams.get('pickup_date') || ''; } catch { return ''; }
+}
+
+// Earliest upcoming deals, at most one per departure city so the list stays varied.
+function pickDepartures(deals, today, max = 3) {
+  const seen = new Set();
+  return deals
+    .filter(d => d.from && d.to && d.price && !isImoovaLeg(d) && resolveCity(d.from) && pickupDate(d) >= today)
+    .sort((a, b) => pickupDate(a).localeCompare(pickupDate(b)))
+    .filter(d => !seen.has(d.from) && seen.add(d.from))
+    .slice(0, max);
+}
+
+async function fetchPopularDepartures() {
+  const results = await Promise.allSettled(DEPARTURE_HUBS.map(hub => fetchDealsForHub(hub)));
+  const deals = results.flatMap(r => (r.status === 'fulfilled' && r.value) || []);
+  departures = pickDepartures(deals, new Date().toISOString().slice(0, 10));
+  if (departures.length === 0) return; // section stays hidden rather than showing examples
+
+  // Looked up inside welcomeNodes because the visitor may already have left the welcome screen.
+  const root = document.createElement('div');
+  const onScreen = document.getElementById('departureCards');
+  if (!onScreen) root.append(...welcomeNodes);
+  const find = id => onScreen ? document.getElementById(id) : root.querySelector('#' + id);
+
+  const totals = deals.filter(d => isTotalPrice(d.price) && !isImoovaLeg(d)).map(d => legCost(d)).filter(Boolean);
+  if (totals.length > 0) find('heroPrice').textContent = `one-way trips from €${Math.min(...totals)}`;
+  find('departureCards').innerHTML = departures.map((d, i) => `
+    <div class="departure-card" role="button" tabindex="0" onclick="handleDepartureClick(${i})" onkeydown="if(event.key==='Enter')handleDepartureClick(${i})">
+      <div class="departure-emoji">🚐</div>
+      <div class="departure-text">
+        <div class="departure-route">${escapeHtml(d.from)} → ${escapeHtml(d.to)}</div>
+        <div class="departure-meta">${escapeHtml(d.date_range || '')} · ${escapeHtml(d.provider || '')}</div>
+      </div>
+      <div class="departure-price">${escapeHtml(d.price)}</div>
+    </div>
+  `).join('');
+  find('popularDepartures').hidden = false;
 }
 
 // ─── POPULAR ROUTES ───
@@ -2873,34 +2909,17 @@ function exploreRoute(startCity) {
   }
 }
 
-function initPopularDepartures() {
-  const container = document.getElementById('departureCards');
-  if (!container) return;
-
-  if (POPULAR_DEPARTURES.length === 0) {
-    container.innerHTML = '<div style="padding:12px;font-size:0.9rem;color:#999;">Loading deals...</div>';
-    return;
-  }
-
-  container.innerHTML = POPULAR_DEPARTURES.map(dep => `
-    <div class="departure-card" onclick="handleDepartureClick('${escapeHtml(dep.from)}', '${escapeHtml(dep.to)}')">
-      <div class="departure-emoji">${dep.emoji}</div>
-      <div class="departure-text">
-        <div class="departure-route">${escapeHtml(dep.from)} → ${escapeHtml(dep.to)}</div>
-        <div class="departure-meta">${dep.duration} • Flexible</div>
-      </div>
-      <div class="departure-price">€${dep.price}</div>
-    </div>
-  `).join('');
-}
-
-function handleDepartureClick(from, to) {
-  const input = document.getElementById('searchInput');
-  if (input) {
-    input.value = from;
-    input.focus();
-    setTimeout(() => selectCity(resolveCity(from)), 100);
-  }
+async function handleDepartureClick(i) {
+  const deal = departures[i];
+  if (!deal) return;
+  const city = resolveCity(deal.from);
+  searchInput.value = displayCity(city);
+  await selectCity(city);
+  const key = resolveCity(deal.to) || deal.to.toLowerCase();
+  const group = document.querySelector(`[data-group="${CSS.escape(key)}"]`);
+  if (!group) return;
+  if (!group.classList.contains('expanded')) toggleGroup(key);
+  group.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function escapeHtml(text) {
@@ -3154,6 +3173,7 @@ function renderDeals(fromCity, deals) {
                <span class="dead-end-text"><strong>Book a hotel</strong><small>Hotels, hostels, apartments — Booking.com</small></span>
              </a>
             </div>
+            <p class="partner-note">The hotel link is a partner link: we may earn a commission if you book, at no extra cost to you.</p>
          </div>
          <div class="dead-end-divider">— or continue your trip —</div>
          <div class="dead-end-continue-label">Travel to a city with camper deals:</div>`
@@ -3382,9 +3402,9 @@ function renderDealCard(deal, from, to, index) {
   const totalCostStr = days > 0 ? formatTotalCost(deal.price, days) : '';
   let priceHtml;
   if (totalCostStr) {
-    priceHtml = `<span class="total-price">${totalCostStr} total</span> <span class="per-day">${deal.price || '€1/day'}</span>`;
+    priceHtml = `<span class="total-price">${totalCostStr} total</span> <span class="per-day">${deal.price}</span>`;
   } else {
-    priceHtml = deal.price || '€1/day';
+    priceHtml = deal.price || 'See price at provider';
   }
 
   return `
@@ -3461,6 +3481,7 @@ function renderCityCard(city) {
             </span>
           </a>
         </div>
+        <p class="partner-note">Partner links: we may earn a commission if you book, at no extra cost to you.</p>
       </div>
 
       <div class="city-card-panel" id="panel-explore">
@@ -3676,6 +3697,7 @@ function chooserExplore(city) {
         </span>
         <span class="nsc-arrow">→</span>
       </a>
+      <p class="partner-note">The hotel link is a partner link: we may earn a commission if you book, at no extra cost to you.</p>
       <button class="nsc-back-btn" onclick="showNextStepChooser('${citySafe}')">← Back</button>
     </div>
   `;
@@ -4028,28 +4050,10 @@ function clearTrip() {
   map.setView([50.5, 10], 5, { duration: 0.5 });
 }
 
-// ─── WELCOME HERO TEMPLATE (for goToWelcome restore) ───
-const WELCOME_HTML = `
-  <div class="welcome-hero">
-    <h2>Drive a campervan across Europe from <span class="hero-price">€1/day</span></h2>
-    <p class="hero-sub">Companies need vehicles moved between cities. You get the road trip.</p>
-  </div>
-  <div class="popular-section">
-    <div class="popular-label">Popular starting cities</div>
-    <div class="popular-chips" id="popularChips"></div>
-  </div>
-  <div class="social-proof" id="socialProof"></div>
-  <div class="subscribe-cta" id="heroSubscribe">
-    <h4>Get deal alerts</h4>
-    <p>New relocation deals pop up daily. We'll ping you when something good appears.</p>
-    <form class="sub-form" id="subForm" onsubmit="handleSubscribe(event)">
-      <input type="email" id="subEmail" placeholder="your@email.com" required>
-      <button type="submit" id="subBtn">Notify me</button>
-    </form>
-    <div id="subSuccess" class="sub-success">Almost there! Check your inbox and click the link to confirm 📬</div>
-    <div class="sub-privacy">No spam, unsubscribe anytime.</div>
-  </div>
-`;
+// ─── WELCOME SCREEN ───
+// The original nodes are kept and put back on "Start over", so the search box
+// (and its listeners) keeps working.
+const welcomeNodes = [...document.getElementById('sidebarContent').childNodes];
 
 // ─── START OVER BAR CONTROLS ───
 function showStartOverBar(city) {
@@ -4083,15 +4087,12 @@ function goToWelcome() {
   if (input) input.value = '';
   // Restore welcome hero
   const content = document.getElementById('sidebarContent');
-  if (content) content.innerHTML = WELCOME_HTML;
+  if (content) content.replaceChildren(...welcomeNodes);
   currentCity = null;
   // Hide start-over bar
   hideStartOverBar();
   // Reset map to Europe overview
   map.setView([50.5, 10], 5, { duration: 0.6 });
-  // Re-populate popular chips + social proof (they were re-rendered)
-  if (typeof renderPopularChips === 'function') renderPopularChips();
-  if (typeof loadSocialProof === 'function') loadSocialProof();
   // Close mobile sidebar if open
   const sb = document.getElementById('sidebar');
   if (sb && window.innerWidth <= 768) {
@@ -4344,10 +4345,10 @@ function shareTrip() {
     const cost = legCost(leg);
     if (cost) { totalCost += cost; costKnown = true; }
   });
-  const costLine = costKnown ? `€${totalCost.toFixed(0)} total` : '€1/day each';
+  const costLine = costKnown ? `€${totalCost.toFixed(0)} total` : '';
 
   const title = `🚐 My Relocamp trip: ${route}`;
-  const text = `Check out my European campervan road trip!\n\n${route}\n${camperLegs.length} legs · ${costLine}\n\nPlanned on Relocamp — drive a campervan across Europe from €1/day.`;
+  const text = `Check out my European campervan road trip!\n\n${route}\n${camperLegs.length} leg${camperLegs.length !== 1 ? 's' : ''}${costLine ? ' · ' + costLine : ''}\n\nPlanned on Relocamp: live one-way campervan deals across Europe.`;
 
   // ── Try Web Share API first (native mobile share sheet) ──
   if (navigator.share && window.innerWidth <= 900) {
@@ -4389,7 +4390,7 @@ function showSharePopup(url, title, text, route, legs, costLine) {
         <div class="share-card-badge">🚐 Relocamp trip</div>
         <div class="share-card-route">${routeSafe}</div>
         <div class="share-card-meta">${legs} leg${legs !== 1 ? 's' : ''} · ${costLineSafe}</div>
-        <div class="share-card-cta">Drive a campervan across Europe from €1/day</div>
+        <div class="share-card-cta">Live one-way campervan deals across Europe</div>
       </div>
       <div class="share-popup-title">Share your trip</div>
       <div class="share-options">
@@ -4540,15 +4541,6 @@ function renderPopularChips() {
   ).join('');
 }
 
-// ─── SOCIAL PROOF ───
-function loadSocialProof() {
-  const el = document.getElementById('socialProof');
-  if (!el) return;
-  // Use a baseline + random variation to feel real
-  const base = 180 + Math.floor(Math.random() * 60);
-  el.innerHTML = `<strong>${base}+</strong> travelers explored deals this month`;
-}
-
 // ─── CHEAPEST DEALS THIS WEEK ───
 async function showCheapestDeals() {
   const content = document.getElementById('sidebarContent');
@@ -4599,7 +4591,7 @@ async function showCheapestDeals() {
     let html = '<div class="cheapest-deals"><h3>🔥 Cheapest deals this week</h3>';
     for (const deal of unique.slice(0, 8)) {
       const idx = storeDeal(deal);
-      const dayPrice = deal.price || '€1/day';
+      const dayPrice = deal.price || 'See price';
       const days = parseDealDays(deal.date_range);
       const totalStr = days > 0 ? formatTotalCost(deal.price, days) : '';
       html += `<div class="cheapest-card" data-deal-index="${idx}">
@@ -4706,7 +4698,7 @@ function appendContextualSubscribe(container, city) {
       <input type="email" placeholder="your@email.com" required>
       <button type="submit">Notify me</button>
     </form>
-    <div class="sub-privacy" style="font-size:0.7rem;color:#999;margin-top:6px;">No spam, unsubscribe anytime.</div>
+    <div class="sub-privacy" style="font-size:0.7rem;color:#999;margin-top:6px;">No spam, unsubscribe anytime. <a href="/privacy">Privacy</a></div>
   </div>`;
   container.insertAdjacentHTML('beforeend', html);
 }
@@ -4855,10 +4847,9 @@ initMap();
 function settleMap() { try { map.invalidateSize(); } catch (e) {} }
 [100, 400, 900].forEach(t => setTimeout(settleMap, t));
 window.addEventListener('load', settleMap);
-fetchPopularDepartures(); // already calls initPopularDepartures() internally
+fetchPopularDepartures();
 initPopularRoutes();
 renderPopularChips();
-loadSocialProof();
 
 // ─── HOW IT WORKS MODAL ───
 function showHowItWorks() {
@@ -4930,6 +4921,7 @@ document.addEventListener('keydown', (e) => {
   <a href="/deals">All cities →</a>
   <span class="footer-sep">·</span>
   <a href="/blog" class="footer-blog">Blog</a>
+  <a href="/privacy" class="footer-blog">Privacy</a>
 </footer>
 
 <!-- How It Works Modal -->
