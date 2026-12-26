@@ -2,14 +2,14 @@
 
 > Interactive trip planner for campervan relocation deals across Europe
 
-Relocamp is a free web app that lets you plan multi-leg campervan relocation trips on an interactive map. Campervan rental companies need vehicles moved between cities, so they offer them to travellers for 1-5 EUR/day. Relocamp shows these deals on a map and lets you chain them into multi-leg road trips.
+Relocamp is a free web app that lets you plan multi-leg campervan relocation trips on an interactive map. Campervan rental companies need vehicles moved between cities, so they offer them to travellers for a low fixed price per trip. Relocamp shows these deals on a map and lets you chain them into multi-leg road trips.
 
 ## Features
 - Interactive map of live campervan relocation deals across Europe
 - Multi-leg trip builder — chain deals into a full road trip
 - Total cost and date calculator
 - Nearby city discovery when no direct deals exist
-- Deals from 1 EUR/day with bed, kitchen, and insurance included
+- Live dates and prices per deal (December 2026: 129 EUR in total for up to 7 days, plus fuel)
 
 ## How it works
 1. Enter your starting city
