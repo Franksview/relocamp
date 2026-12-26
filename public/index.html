@@ -41,7 +41,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
 <style>
 :root {
   --forest: #3d6b5e;
@@ -2543,7 +2543,7 @@ body {
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
 // ─── CITY COORDINATES ───
 const CITY_COORDS = {
@@ -2961,10 +2961,10 @@ function initMap() {
   if (params.get('trip')) {
     try {
       const tripData = JSON.parse(decodeURIComponent(escape(atob(params.get('trip')))));
-      tripLegs = tripData.map(l => l.tp === 's'
-        ? { type: 'stay', city: l.c, from: l.c, to: l.c, nights: l.n }
+      tripLegs = cleanTrip(tripData.map(l => l.tp === 's'
+        ? { type: 'stay', city: l.c, nights: l.n }
         : { type: 'camper', from: l.f, to: l.t, date_range: l.d, price: l.p, vehicle: l.v, provider: l.pr, url: l.u }
-      );
+      ));
       saveTrip();
       renderTripPlan();
       renderTripBar();
@@ -4025,10 +4025,47 @@ function saveTrip() {
   try { localStorage.setItem('relocamp_trip', JSON.stringify(tripLegs)); } catch(e) {}
 }
 
+// Trips from a shared link or localStorage are untrusted, and the render functions put
+// their fields straight into HTML and onclick attributes. So drop every character that
+// could break out of those, and only keep booking links to sites we link to ourselves.
+const TRIP_LINK_HOSTS = ['roadsurfer.com', 'movacamper.com', 'relocamp.nl'];
+
+function cleanTripText(value) {
+  return typeof value === 'string' ? value.replace(/[<>"'`&\\\x00-\x1f]/g, '').slice(0, 100) : '';
+}
+
+function cleanTripUrl(value) {
+  try {
+    const url = new URL(value);
+    const known = TRIP_LINK_HOSTS.some(h => url.hostname === h || url.hostname.endsWith('.' + h));
+    return url.protocol === 'https:' && known ? url.href.replace(/'/g, '%27') : '';
+  } catch { return ''; }
+}
+
+function cleanTrip(legs) {
+  if (!Array.isArray(legs)) return [];
+  return legs.slice(0, 50).filter(l => l && typeof l === 'object').map(l => {
+    if (l.type === 'stay') {
+      const city = cleanTripText(l.city);
+      return { type: 'stay', city, from: city, to: city, nights: Math.min(Math.max(parseInt(l.nights, 10) || 1, 1), 365) };
+    }
+    return {
+      type: 'camper',
+      from: cleanTripText(l.from),
+      to: cleanTripText(l.to),
+      date_range: cleanTripText(l.date_range),
+      price: cleanTripText(l.price),
+      vehicle: cleanTripText(l.vehicle),
+      provider: cleanTripText(l.provider),
+      url: cleanTripUrl(l.url),
+    };
+  }).filter(l => l.from && l.to);
+}
+
 function loadTrip() {
   try {
     const saved = localStorage.getItem('relocamp_trip');
-    if (saved) tripLegs = JSON.parse(saved);
+    if (saved) tripLegs = cleanTrip(JSON.parse(saved));
   } catch(e) {}
 }
 
