@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oslo Campervan Relocation Deals · Live One-Way Trips | Relocamp</title>
-<meta name="description" content="Find cheap campervan relocation deals from Oslo, Norway. Drive a camper one way to destinations across Europe. Live dates and prices.">
-<link rel="canonical" href="https://relocamp.nl/deals/oslo">
-<meta property="og:title" content="Oslo Campervan Relocation Deals · Live One-Way Trips | Relocamp">
-<meta property="og:description" content="Find cheap campervan relocation deals from Oslo, Norway. Drive a camper one way to destinations across Europe. Live dates and prices.">
-<meta property="og:url" content="https://relocamp.nl/deals/oslo">
+<title>{{name}} Campervan Relocation Deals · Live One-Way Trips | Relocamp</title>
+<meta name="description" content="Find cheap campervan relocation deals from {{name}}, {{country}}. Drive a camper one way to destinations across Europe. Live dates and prices.">
+<link rel="canonical" href="https://relocamp.nl/deals/{{slug}}">
+<meta property="og:title" content="{{name}} Campervan Relocation Deals · Live One-Way Trips | Relocamp">
+<meta property="og:description" content="Find cheap campervan relocation deals from {{name}}, {{country}}. Drive a camper one way to destinations across Europe. Live dates and prices.">
+<meta property="og:url" content="https://relocamp.nl/deals/{{slug}}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://relocamp.nl/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Oslo Campervan Relocation Deals · Live One-Way Trips | Relocamp">
-<meta name="twitter:description" content="Find cheap campervan relocation deals from Oslo, Norway. Drive a camper one way to destinations across Europe. Live dates and prices.">
+<meta name="twitter:title" content="{{name}} Campervan Relocation Deals · Live One-Way Trips | Relocamp">
+<meta name="twitter:description" content="Find cheap campervan relocation deals from {{name}}, {{country}}. Drive a camper one way to destinations across Europe. Live dates and prices.">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,8 +42,8 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Oslo",
-          "item": "https://relocamp.nl/deals/oslo"
+          "name": "{{name}}",
+          "item": "https://relocamp.nl/deals/{{slug}}"
         }
       ]
     },
@@ -52,26 +52,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do campervan relocation deals from Oslo work?",
+          "name": "How do campervan relocation deals from {{name}} work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as \"relocation deals\" — you drive the camper from Oslo to another city, within a set date window, for a low fixed price. You pay for fuel and tolls."
+            "text": "Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as \"relocation deals\" — you drive the camper from {{name}} to another city, within a set date window, for a low fixed price. You pay for fuel and tolls."
           }
         },
         {
           "@type": "Question",
-          "name": "How much does a campervan relocation from Oslo cost?",
+          "name": "How much does a campervan relocation from {{name}} cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The rental company sets one price for the whole trip, and you see it with each deal. On 26 December 2026 every live deal we checked cost €129 for up to 7 days. Fuel and tolls are extra, and the dates are fixed by the rental company."
+            "text": "The rental company sets one price for the whole trip, and you see it with each deal. {{costFact}} Fuel and tolls are extra, and the dates are fixed by the rental company."
           }
         },
         {
           "@type": "Question",
-          "name": "Where can I drive a relocation campervan from Oslo?",
+          "name": "Where can I drive a relocation campervan from {{name}}?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Popular destinations from Oslo include Bergen, Tromso, Stockholm, Copenhagen, and more. Destinations depend on where the rental companies currently need vehicles — check the live deals on Relocamp for current routes."
+            "text": "{{whereFact}} Destinations change with where the rental companies need their vehicles."
           }
         },
         {
@@ -79,7 +79,7 @@
           "name": "Do I need a special license?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For most campervans under 3.5 tonnes, a standard EU driving license is sufficient. You'll typically need to be 21 or older and have held your license for at least 2 years."
+            "text": "For most campervans under 3.5 tonnes, a standard EU driving license is sufficient. Rental companies also set a minimum age and a minimum number of years with a license, so check their terms before you book."
           }
         }
       ]
@@ -316,12 +316,14 @@ a { color: var(--forest); }
   border: 1px solid rgba(245,183,49,0.3);
 }
 
-.deals-loading {
+.deals-empty, .deals-more {
+  grid-column: 1 / -1;
   color: var(--stone);
   font-size: 0.9rem;
   text-align: center;
-  padding: 20px;
+  padding: 12px;
 }
+.deals-more a { font-weight: 600; }
 
 .route-list {
   columns: 2;
@@ -458,76 +460,69 @@ footer a { color: var(--forest); }
 </nav>
 
 <section class="hero">
-  <div class="hero-flag">🇳🇴</div>
-  <h1>Campervan Relocation Deals from Oslo</h1>
-  <p class="hero-sub">Drive a campervan across Europe for a low fixed price. Live deals departing Oslo — updated daily.</p>
-  <a href="/?from=oslo" class="hero-cta">See live deals from Oslo →</a>
+  <div class="hero-flag">{{flag}}</div>
+  <h1>Campervan Relocation Deals from {{name}}</h1>
+  <p class="hero-sub">Drive a campervan across Europe for a low fixed price. Live deals departing {{name}} — updated daily.</p>
+  <a href="/?from={{slug}}" class="hero-cta">See live deals from {{name}} →</a>
 </section>
 
 <main class="container">
 
-  <p class="intro">Oslo is the gateway for campervan relocations across Scandinavia. Rental fleets regularly need vehicles moved to Bergen, Tromsø, Stockholm, or down through Denmark and Germany.</p>
+  <p class="intro">{{intro}}</p>
 
-  <h2 class="section-h2">Live deals from Oslo</h2>
+  <h2 class="section-h2">Live deals from {{name}}</h2>
   <div class="live-deals">
     <div class="live-deals-header">
-      <span class="live-deals-label"><span class="live-dot"></span>Live · fetched now</span>
-      <a href="/?from=oslo" style="font-size:0.88rem;color:var(--forest);text-decoration:none;font-weight:600;">Plan a full trip →</a>
+      <span class="live-deals-label"><span class="live-dot"></span>{{liveLabel}}</span>
+      <a href="/?from={{slug}}" style="font-size:0.88rem;color:var(--forest);text-decoration:none;font-weight:600;">Plan a full trip →</a>
     </div>
-    <div id="liveDeals" class="deals-loading">Loading current deals from Oslo…</div>
+    <div id="liveDeals" class="deals-grid">{{cards}}</div>
   </div>
 
-  <div class="more-box" id="arrivalStays" hidden>
+  <div class="more-box" id="arrivalStays"{{staysHidden}}>
     <p class="more-title">Staying a night where you drop off the van?</p>
     <p class="more-text">Find a hotel, hostel or apartment on Booking.com in the cities these deals go to.</p>
-    <div class="more-links" id="arrivalStayLinks"></div>
+    <div class="more-links" id="arrivalStayLinks">{{stays}}</div>
     <p class="more-note">Partner links: we may earn a commission if you book, at no extra cost to you. <a href="/privacy#partner-links">More about partner links</a></p>
   </div>
   <div class="more-box">
     <p class="more-title">No date that fits?</p>
     <p class="more-text">Relocation dates are fixed by the rental company. With a regular camper rental you pick the dates and the route yourself.</p>
-    <div class="more-links"><a href="https://www.awin1.com/cread.php?awinmid=52885&amp;awinaffid=2818714&amp;ued=https%3A%2F%2Fwww.camperdays.com" data-partner="camperdays" data-city="Oslo" target="_blank" rel="sponsored noopener" class="more-btn">Compare campers on Camperdays &rarr;</a></div>
+    <div class="more-links"><a href="https://www.awin1.com/cread.php?awinmid=52885&amp;awinaffid=2818714&amp;ued=https%3A%2F%2Fwww.camperdays.com" data-partner="camperdays" data-city="{{name}}" target="_blank" rel="sponsored noopener" class="more-btn">Compare campers on Camperdays &rarr;</a></div>
     <p class="more-note">Partner link: we may earn a commission if you book, at no extra cost to you. <a href="/privacy#partner-links">More about partner links</a></p>
   </div>
 
-  <h2 class="section-h2">Popular routes from Oslo</h2>
-  <ul class="route-list">
-          <li><a href="/?from=oslo">Oslo → Bergen</a></li>
-          <li><a href="/?from=oslo">Oslo → Tromso</a></li>
-          <li><a href="/?from=oslo">Oslo → Stockholm</a></li>
-          <li><a href="/?from=oslo">Oslo → Copenhagen</a></li>
-          <li><a href="/?from=oslo">Oslo → Trondheim</a></li>
-          <li><a href="/?from=oslo">Oslo → Stavanger</a></li>
-  </ul>
+  <h2 class="section-h2">{{routesTitle}}</h2>
+  <ul class="route-list">{{routes}}</ul>
 
   <h2 class="section-h2">Frequently asked questions</h2>
   <div class="faq">
     <details>
-      <summary>How do campervan relocation deals from Oslo work?</summary>
-      <p>Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as "relocation deals" — you drive the camper from Oslo to another city, within a set date window, for a low fixed price. You pay for fuel and tolls.</p>
+      <summary>How do campervan relocation deals from {{name}} work?</summary>
+      <p>Rental companies need their campervans moved between cities to rebalance their fleets. They offer these moves as "relocation deals" — you drive the camper from {{name}} to another city, within a set date window, for a low fixed price. You pay for fuel and tolls.</p>
     </details>
     <details>
-      <summary>How much does a campervan relocation from Oslo cost?</summary>
-      <p>The rental company sets one price for the whole trip, and you see it with each deal. On 26 December 2026 every live deal we checked cost €129 for up to 7 days. Fuel and tolls are extra, and the dates are fixed by the rental company.</p>
+      <summary>How much does a campervan relocation from {{name}} cost?</summary>
+      <p>The rental company sets one price for the whole trip, and you see it with each deal. {{costFact}} Fuel and tolls are extra, and the dates are fixed by the rental company.</p>
     </details>
     <details>
-      <summary>Where can I drive a relocation campervan from Oslo?</summary>
-      <p>Popular destinations from Oslo include Bergen, Tromso, Stockholm, Copenhagen, and more. Destinations depend on where the rental companies currently need vehicles — check the live deals on Relocamp for current routes.</p>
+      <summary>Where can I drive a relocation campervan from {{name}}?</summary>
+      <p>{{whereFact}} Destinations change with where the rental companies need their vehicles.</p>
     </details>
     <details>
       <summary>Do I need a special license?</summary>
-      <p>For most campervans under 3.5 tonnes, a standard EU driving license is sufficient. You'll typically need to be 21 or older and have held your license for at least 2 years.</p>
+      <p>For most campervans under 3.5 tonnes, a standard EU driving license is sufficient. Rental companies also set a minimum age and a minimum number of years with a license, so check their terms before you book.</p>
     </details>
     <details>
       <summary>Can I chain multiple relocations into a trip?</summary>
-      <p>Yes — this is exactly what Relocamp helps you do. Build a multi-leg trip by chaining relocations from Oslo to other hub cities. Each leg has its own fixed price, and the planner adds them up for you.</p>
+      <p>Yes — this is exactly what Relocamp helps you do. Build a multi-leg trip by chaining relocations from {{name}} to other hub cities. Each leg has its own fixed price, and the planner adds them up for you.</p>
     </details>
   </div>
 
   <section class="final-cta">
-    <h2>Ready to plan your Oslo road trip?</h2>
+    <h2>Ready to plan your {{name}} road trip?</h2>
     <p>Relocamp shows you live deals, helps you chain multiple relocations into one trip, and alerts you when new deals appear.</p>
-    <a href="/?from=oslo" class="final-cta-btn">Start planning →</a>
+    <a href="/?from={{slug}}" class="final-cta-btn">Start planning →</a>
   </section>
 
 </main>
@@ -537,69 +532,8 @@ footer a { color: var(--forest); }
 </footer>
 
 <script src="/common.js"></script>
-<script>
-// ─── HTML-escape helper ───
-function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-// Additional sanitization for URL attribute values — block javascript: and data: URIs
-function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCase();if(t.startsWith('javascript:')||t.startsWith('data:')||t.startsWith('vbscript:'))return '#';return u;}
-
-// ─── Live deals hydration ───
-(async function() {
-  const el = document.getElementById('liveDeals');
-  if (!el) return;
-  try {
-    const res = await fetch('https://www.movacamper.com/api/search', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: 'oslo', radius: 100 }),
-    });
-    if (!res.ok) throw new Error('fetch failed');
-    const data = await res.json();
-    const deals = (data.deals || []).slice(0, 8);
-    if (deals.length === 0) {
-      el.innerHTML = '<p style="color:var(--stone);text-align:center;">No live deals from Oslo right now — check back soon, or <a href="/" style="color:var(--forest);font-weight:600;">browse all deals</a>.</p>';
-      return;
-    }
-    el.className = 'deals-grid';
-    el.innerHTML = deals.map(d => {
-      const rawUrl = (d.url && d.url.startsWith('http'))
-        ? (d.url)
-        : '/?from=oslo';
-      const affiliateUrl = safeUrl(rawUrl);
-      return `
-        <a href="${escHtml(affiliateUrl)}" target="_blank" rel="noopener" class="deal-card" data-deal data-provider="${escHtml(d.provider)}" data-from="oslo" data-to="${escHtml(d.to)}">
-          <div class="deal-route">Oslo → ${escHtml(d.to)}</div>
-          <div class="deal-meta">${escHtml(d.date_range || 'Flexible dates')} · ${escHtml(d.vehicle || 'Campervan')}</div>
-          <div class="deal-price">${escHtml(d.price || 'See price')}</div>
-        </a>
-      `;
-    }).join('');
-
-    // Relocations nearly always end in another city, so offer a stay there
-    const arrivals = [...new Set(deals.map(d => d.to).filter(Boolean))].slice(0, 4);
-    document.getElementById('arrivalStayLinks').innerHTML = arrivals.map(c =>
-      `<a href="${escHtml(Relo.bookingUrl(c))}" data-city="${escHtml(c)}" target="_blank" rel="sponsored noopener" class="more-btn">Stays in ${escHtml(c)}</a>`
-    ).join('');
-    document.getElementById('arrivalStays').hidden = arrivals.length === 0;
-
-    // Add Movacamper cross-link callout below deals (only if 3+ deals shown)
-    if (deals.length >= 3) {
-      el.innerHTML += `
-        <div style="grid-column:1/-1;background:#fef3e6;border:1px solid #fecf5c;border-radius:8px;padding:18px;margin-top:20px;text-align:center">
-          <p style="margin:0 0 10px 0;color:#92400e;font-size:0.95rem">
-            <strong>Search for deals from Oslo</strong>
-          </p>
-          <a href="https://movacamper.com/?from=oslo" style="display:inline-block;background:#d97706;color:white;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:background 0.2s">
-            Discover all available deals →
-          </a>
-        </div>
-      `;
-    }
-  } catch (err) {
-    el.innerHTML = '<p style="color:var(--stone);text-align:center;">Could not load live deals. <a href="/" style="color:var(--forest);font-weight:600;">Visit Relocamp →</a></p>';
-  }
-})();
-</script>
+<script src="/city.js"></script>
+<script>CityDeals.refresh({ slug: '{{slug}}', name: '{{name}}' });</script>
 
 </body>
 </html>

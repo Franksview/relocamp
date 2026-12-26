@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/city.js": { "includeFiles": "templates/**" }
+  },
+  "rewrites": [
+    { "source": "/deals/:city", "destination": "/api/city?city=:city" }
+  ]
 }

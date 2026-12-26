@@ -103,6 +103,6 @@
   document.addEventListener('click', onClick, true);
   document.addEventListener('auxclick', onClick, true);
 
-  window.Relo = { track: track, camperdaysUrl: camperdaysUrl, bookingUrl: bookingUrl };
+  window.Relo = { track: track, camperdaysUrl: camperdaysUrl, bookingUrl: bookingUrl, localizePartnerLinks: localizePartnerLinks };
   track('pageview');
 })();
