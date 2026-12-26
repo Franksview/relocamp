@@ -2453,6 +2453,7 @@ body {
   font-weight: 600;
 }
 </style>
+<link rel="stylesheet" href="/common.css">
 </head>
 <body>
 
@@ -2544,6 +2545,7 @@ body {
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/common.js"></script>
 <script>
 // ─── CITY COORDINATES ───
 const CITY_COORDS = {
@@ -2668,37 +2670,14 @@ const CITY_ALIASES = {
 };
 
 // ─── AFFILIATE LINKS ───
-// Camperdays has one Awin programme per country. Pick it from the visitor's
-// browser language; everyone else gets the English site.
-const CAMPERDAYS_MARKETS = {
-  nl: { mid: 52891, site: 'https://www.camperdays.nl' },
-  de: { mid: 52889, site: 'https://www.camperdays.de' },
-  fr: { mid: 52893, site: 'https://www.camperdays.fr' },
-  es: { mid: 52113, site: 'https://www.camperdays.es' },
-  en: { mid: 52885, site: 'https://www.camperdays.com' },
-};
-const browserLang = () => (navigator.language || 'en').slice(0, 2).toLowerCase();
-const awinUrl = (mid, site) => `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=2818714&ued=${encodeURIComponent(site)}`;
-
-// Booking.com has one CJ programme per market, each with its own evergreen link
-// id. Languages without a joined programme (nl, en, fr) use the international one.
-const BOOKING_LINKS = {
-  de: 15734849,
-  es: 15734352, pt: 15734352,
-  it: 15734767,
-  da: 15734870, sv: 15734870, no: 15734870, nb: 15734870, fi: 15734870,
-  cs: 15735418, pl: 15735418, hu: 15735418, ro: 15735418, bg: 15735418, sk: 15735418, sl: 15735418, hr: 15735418,
-  intl: 15734197,
-};
+// Booking.com and Camperdays links come from common.js, which also counts clicks.
 const AFFILIATE_LINKS = {
   // Transport
   trainline: (from, to) => `https://www.thetrainline.com/book/results?origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}`,
   flixbus: (from, to) => `https://global.flixbus.com/bus-routes/bus-${from.toLowerCase().replace(/\s+/g,'-')}-${to.toLowerCase().replace(/\s+/g,'-')}`,
   kiwi: (from, to) => `https://www.kiwi.com/en/search/results/${encodeURIComponent(from.toLowerCase())}/${encodeURIComponent(to.toLowerCase())}/anytime/no-return`,
-  camperdays: () => { const m = CAMPERDAYS_MARKETS[browserLang()] || CAMPERDAYS_MARKETS.en; return awinUrl(m.mid, m.site); },
-  // Booking.com via CJ (publisher 101710044). The number after it is a CJ *link*
-  // id, not an advertiser id: advertiser ids give a CJ 404 and track nothing.
-  booking: (city) => `https://www.jdoqocy.com/click-101710044-${BOOKING_LINKS[browserLang()] || BOOKING_LINKS.intl}?url=${encodeURIComponent('https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(city || ''))}`,
+  camperdays: Relo.camperdaysUrl,
+  booking: Relo.bookingUrl,
   // Activities
   getyourguide: (city) => `https://www.getyourguide.com/s/?q=${encodeURIComponent(city)}`,
   tripadvisor: (city) => `https://www.tripadvisor.com/Search?q=${encodeURIComponent(city)}`,
@@ -2757,16 +2736,8 @@ function findNearbyHubs(city, count = 5) {
 }
 
 // ─── ANALYTICS BEACON ───
-function trackEvent(event, data = {}) {
-  if (localStorage.getItem('relocamp_notrack')) return;
-  fetch('https://www.movacamper.com/api/track', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ source: 'relocamp', page: '/', referrer: document.referrer, event, ...data }),
-  }).catch(() => {});
-}
-// Track pageview on load
-trackEvent('pageview');
+// common.js counts the pageview and clicks on partner links
+const trackEvent = Relo.track;
 
 // ─── SUBSCRIBE ───
 async function handleSubscribe(e) {
@@ -3164,13 +3135,13 @@ function renderDeals(fromCity, deals) {
          <div class="dead-end-explore">
            <div class="dead-end-label">Enjoy ${fromDisplay}</div>
            <div class="dead-end-actions">
-             <a href="${AFFILIATE_LINKS.getyourguide(fromDisplay)}" target="_blank" rel="noopener" class="dead-end-link" onclick="if(window.trackEvent)trackEvent('alt_click',{provider:'getyourguide',from:'${fromCity}'})">
-               <span class="dead-end-icon">🎫</span>
-               <span class="dead-end-text"><strong>Book activities</strong><small>Tours, museums, food — GetYourGuide</small></span>
-             </a>
-             <a href="${AFFILIATE_LINKS.booking(fromDisplay)}" target="_blank" rel="noopener" class="dead-end-link" onclick="if(window.trackEvent)trackEvent('alt_click',{provider:'booking',from:'${fromCity}'})">
+             <a href="${AFFILIATE_LINKS.booking(fromDisplay)}" target="_blank" rel="sponsored noopener" class="dead-end-link">
                <span class="dead-end-icon">🏨</span>
                <span class="dead-end-text"><strong>Book a hotel</strong><small>Hotels, hostels, apartments — Booking.com</small></span>
+             </a>
+             <a href="${AFFILIATE_LINKS.getyourguide(fromDisplay)}" target="_blank" rel="noopener" class="dead-end-link">
+               <span class="dead-end-icon">🎫</span>
+               <span class="dead-end-text"><strong>Book activities</strong><small>Tours, museums, food — GetYourGuide</small></span>
              </a>
             </div>
             <p class="partner-note">The hotel link is a partner link: we may earn a commission if you book, at no extra cost to you.</p>
@@ -3206,6 +3177,7 @@ function renderDeals(fromCity, deals) {
           `;
         }).join('')}
       </div>
+      ${camperdaysBox(fromCity)}
     `;
 
     // Async: check deal availability for nearest hubs, reorder (deals first)
@@ -3353,6 +3325,7 @@ function renderDeals(fromCity, deals) {
         </div>
         <div class="deal-group-body">
           ${groupDeals.map((d, i) => renderDealCard(d, fromCity, toKey, i)).join('')}
+          <p class="more-inline">🏨 <a href="${AFFILIATE_LINKS.booking(displayCity(toKey))}" target="_blank" rel="sponsored noopener">Stays in ${displayCity(toKey)}</a> <small>(partner link)</small></p>
         </div>
       </div>
     `;
@@ -3360,28 +3333,19 @@ function renderDeals(fromCity, deals) {
 
   content.innerHTML = html;
   appendContextualSubscribe(content, fromCity);
-  appendRelocampCrossLink(content, fromCity, deals.length);
+  content.insertAdjacentHTML('beforeend', camperdaysBox(fromCity));
 }
 
-// Cities that have a dedicated Relocamp /deals/<city> page
-const RELOCAMP_CITY_PAGES = new Set([
-  'amsterdam','barcelona','bari','berlin','bologna',
-  'dusseldorf','florence','madrid','milan','munich',
-  'oslo','paris','seville','stuttgart',
-]);
-
-function appendRelocampCrossLink(container, fromCity, dealCount) {
-  if (!RELOCAMP_CITY_PAGES.has(fromCity)) return;
-  if (dealCount < 3) return;
-  const cityDisplay = displayCity(fromCity);
-  const div = document.createElement('div');
-  div.style.cssText = 'margin-top:16px;padding:14px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;font-size:0.88rem;line-height:1.5;';
-  div.innerHTML = `
-    <strong style="color:#1b4332">🗺️ Planning a multi-city adventure from ${cityDisplay}?</strong><br>
-    <span style="color:#374151">Relocamp lets you chain multiple relocations into one trip — drive from ${cityDisplay} to your destination, then continue from there.</span>
-    <br><a href="https://relocamp.nl/deals/${fromCity}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:#2d6a4f;font-weight:600;text-decoration:none;" onclick="if(window.trackEvent)trackEvent('relocamp_crosslink_click',{from:'${fromCity}'})">Plan a multi-leg trip on Relocamp →</a>
+// Relocation dates are fixed, so always offer regular rental as the alternative
+function camperdaysBox(city) {
+  return `
+    <div class="more-box" style="margin:16px;">
+      <p class="more-title">No date that fits?</p>
+      <p class="more-text">With a regular camper rental you pick the dates and the route yourself.</p>
+      <div class="more-links"><a href="${AFFILIATE_LINKS.camperdays()}" data-city="${displayCity(city)}" target="_blank" rel="sponsored noopener" class="more-btn">Compare campers on Camperdays →</a></div>
+      <p class="more-note">Partner link: we may earn a commission if you book, at no extra cost to you.</p>
+    </div>
   `;
-  container.appendChild(div);
 }
 
 function renderDealCard(deal, from, to, index) {
@@ -3466,14 +3430,14 @@ function renderCityCard(city) {
           <button class="btn-add-stay" onclick="addStayToTrip('${city}')">+ Add to trip</button>
         </div>
         <div class="stay-options">
-          <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="noopener" class="stay-link">
+          <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="sponsored noopener" class="stay-link">
             <span class="stay-link-icon">🏨</span>
             <span class="stay-link-text">
               <span class="stay-link-label">Hotels</span>
               <span class="stay-link-desc">Booking.com — best price guarantee</span>
             </span>
           </a>
-          <a href="${AFFILIATE_LINKS.camperdays(c)}" target="_blank" rel="noopener" class="stay-link">
+          <a href="${AFFILIATE_LINKS.camperdays()}" data-city="${c}" target="_blank" rel="sponsored noopener" class="stay-link">
             <span class="stay-link-icon">🚐</span>
             <span class="stay-link-text">
               <span class="stay-link-label">Rent a campervan</span>
@@ -3681,19 +3645,19 @@ function chooserExplore(city) {
         <h3>Enjoy <strong>${cityDisplay}</strong></h3>
         <p>Make the most of your stop — book once, focus on the road</p>
       </div>
-      <a href="${AFFILIATE_LINKS.getyourguide(cityDisplay)}" target="_blank" rel="noopener" class="nsc-option" onclick="trackEvent('alt_click',{provider:'getyourguide',from:'${citySafe}'})">
-        <span class="nsc-icon">🎫</span>
-        <span class="nsc-text">
-          <strong>Activities & tours</strong>
-          <small>GetYourGuide — skip-the-line, local guides</small>
-        </span>
-        <span class="nsc-arrow">→</span>
-      </a>
-      <a href="${AFFILIATE_LINKS.booking(cityDisplay)}" target="_blank" rel="noopener" class="nsc-option" onclick="trackEvent('alt_click',{provider:'booking',from:'${citySafe}'})">
+      <a href="${AFFILIATE_LINKS.booking(cityDisplay)}" target="_blank" rel="sponsored noopener" class="nsc-option">
         <span class="nsc-icon">🏨</span>
         <span class="nsc-text">
           <strong>Hotels</strong>
           <small>Hotels, hostels, apartments — Booking.com</small>
+        </span>
+        <span class="nsc-arrow">→</span>
+      </a>
+      <a href="${AFFILIATE_LINKS.getyourguide(cityDisplay)}" target="_blank" rel="noopener" class="nsc-option">
+        <span class="nsc-icon">🎫</span>
+        <span class="nsc-text">
+          <strong>Activities & tours</strong>
+          <small>GetYourGuide — skip-the-line, local guides</small>
         </span>
         <span class="nsc-arrow">→</span>
       </a>
@@ -3915,7 +3879,7 @@ function showBookingPlan() {
           <div class="booking-step-body">
             <div class="booking-step-title">Stay ${leg.nights} night${leg.nights !== 1 ? 's' : ''} in ${c}</div>
             <div class="booking-step-links">
-              <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="noopener" class="booking-link">🏠 Booking.com</a>
+              <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="sponsored noopener" class="booking-link">🏠 Booking.com (partner link)</a>
             </div>
           </div>
         </div>`;
@@ -4125,7 +4089,7 @@ function renderTripPlan() {
           <div class="tp-leg-body">
             <div class="tp-leg-route">🏨 ${leg.nights} night${leg.nights !== 1 ? 's' : ''} in ${c}</div>
             <div class="tp-leg-meta">
-              <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="noopener" class="tp-leg-book" style="background:var(--sunset);">Book stay</a>
+              <a href="${AFFILIATE_LINKS.booking(c)}" target="_blank" rel="sponsored noopener" class="tp-leg-book" style="background:var(--sunset);" title="Partner link to Booking.com">Book stay</a>
             </div>
           </div>
           <button class="tp-leg-remove" onclick="removeLeg(${i})" title="Remove">✕</button>
@@ -4888,7 +4852,7 @@ document.addEventListener('keydown', (e) => {
     font-size: 0.72rem;
     color: var(--stone);
     display: flex;
-    gap: 14px;
+    gap: 10px;
     flex-wrap: wrap;
     align-items: center;
     z-index: 5;
@@ -4903,7 +4867,6 @@ document.addEventListener('keydown', (e) => {
     font-weight: 600;
     color: var(--forest);
   }
-  .relocamp-footer .footer-sep { color: var(--stone); margin-left: auto; }
   .relocamp-footer .footer-blog { color: var(--stone); }
   body.sidebar-collapsed .relocamp-footer { left: 0; }
   @media (max-width: 768px) {
@@ -4919,8 +4882,7 @@ document.addEventListener('keydown', (e) => {
   <a href="/deals/paris">Paris</a>
   <a href="/deals/barcelona">Barcelona</a>
   <a href="/deals">All cities →</a>
-  <span class="footer-sep">·</span>
-  <a href="/blog" class="footer-blog">Blog</a>
+  <a href="/blog" class="footer-blog" style="margin-left:auto">Blog</a>
   <a href="/privacy" class="footer-blog">Privacy</a>
 </footer>
 

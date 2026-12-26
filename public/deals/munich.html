@@ -446,6 +446,7 @@ footer a { color: var(--forest); }
   .final-cta { padding: 32px 20px; }
 }
 </style>
+<link rel="stylesheet" href="/common.css">
 </head>
 <body>
 
@@ -474,6 +475,19 @@ footer a { color: var(--forest); }
       <a href="/?from=munich" style="font-size:0.88rem;color:var(--forest);text-decoration:none;font-weight:600;">Plan a full trip →</a>
     </div>
     <div id="liveDeals" class="deals-loading">Loading current deals from Munich…</div>
+  </div>
+
+  <div class="more-box" id="arrivalStays" hidden>
+    <p class="more-title">Staying a night where you drop off the van?</p>
+    <p class="more-text">Find a hotel, hostel or apartment on Booking.com in the cities these deals go to.</p>
+    <div class="more-links" id="arrivalStayLinks"></div>
+    <p class="more-note">Partner links: we may earn a commission if you book, at no extra cost to you. <a href="/privacy#partner-links">More about partner links</a></p>
+  </div>
+  <div class="more-box">
+    <p class="more-title">No date that fits?</p>
+    <p class="more-text">Relocation dates are fixed by the rental company. With a regular camper rental you pick the dates and the route yourself.</p>
+    <div class="more-links"><a href="https://www.awin1.com/cread.php?awinmid=52885&amp;awinaffid=2818714&amp;ued=https%3A%2F%2Fwww.camperdays.com" data-partner="camperdays" data-city="Munich" target="_blank" rel="sponsored noopener" class="more-btn">Compare campers on Camperdays &rarr;</a></div>
+    <p class="more-note">Partner link: we may earn a commission if you book, at no extra cost to you. <a href="/privacy#partner-links">More about partner links</a></p>
   </div>
 
   <h2 class="section-h2">Popular routes from Munich</h2>
@@ -522,6 +536,7 @@ footer a { color: var(--forest); }
   <p><a href="/">Relocamp</a> · Powered by <a href="https://movacamper.com">Movacamper</a> · Campervan relocation deals across Europe · <a href="/privacy">Privacy</a></p>
 </footer>
 
+<script src="/common.js"></script>
 <script>
 // ─── HTML-escape helper ───
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -547,20 +562,25 @@ function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCa
     }
     el.className = 'deals-grid';
     el.innerHTML = deals.map(d => {
-      const toSafe = (d.to || '').replace(/'/g, '').replace(/[<>"]/g,'');
-      const providerSafe = (d.provider || '').replace(/'/g,'').replace(/[<>"]/g,'');
       const rawUrl = (d.url && d.url.startsWith('http'))
         ? (d.url)
         : '/?from=munich';
       const affiliateUrl = safeUrl(rawUrl);
       return `
-        <a href="${escHtml(affiliateUrl)}" target="_blank" rel="noopener" class="deal-card" onclick="if(window.gtag)gtag('event','deal_click',{provider:'${providerSafe}',from:'munich',to:'${toSafe}'})">
+        <a href="${escHtml(affiliateUrl)}" target="_blank" rel="noopener" class="deal-card" data-deal data-provider="${escHtml(d.provider)}" data-from="munich" data-to="${escHtml(d.to)}">
           <div class="deal-route">Munich → ${escHtml(d.to)}</div>
           <div class="deal-meta">${escHtml(d.date_range || 'Flexible dates')} · ${escHtml(d.vehicle || 'Campervan')}</div>
           <div class="deal-price">${escHtml(d.price || 'See price')}</div>
         </a>
       `;
     }).join('');
+
+    // Relocations nearly always end in another city, so offer a stay there
+    const arrivals = [...new Set(deals.map(d => d.to).filter(Boolean))].slice(0, 4);
+    document.getElementById('arrivalStayLinks').innerHTML = arrivals.map(c =>
+      `<a href="${escHtml(Relo.bookingUrl(c))}" data-city="${escHtml(c)}" target="_blank" rel="sponsored noopener" class="more-btn">Stays in ${escHtml(c)}</a>`
+    ).join('');
+    document.getElementById('arrivalStays').hidden = arrivals.length === 0;
 
     // Add Movacamper cross-link callout below deals (only if 3+ deals shown)
     if (deals.length >= 3) {
@@ -579,16 +599,6 @@ function safeUrl(u){if(typeof u!=='string')return '#';const t=u.trim().toLowerCa
     el.innerHTML = '<p style="color:var(--stone);text-align:center;">Could not load live deals. <a href="/" style="color:var(--forest);font-weight:600;">Visit Relocamp →</a></p>';
   }
 })();
-
-// ─── Simple pageview tracking ───
-try {
-  fetch('https://www.movacamper.com/api/track', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ page: '/deals/munich', source: 'relocamp', event: 'pageview' }),
-    keepalive: true,
-  }).catch(() => {});
-} catch (e) {}
 </script>
 
 </body>

@@ -1,3 +1,5 @@
+// NOTE: the pages in public/deals have since been edited directly (partner boxes,
+// click counting, Movacamper block). Running this script would undo that work.
 #!/usr/bin/env node
 /**
  * Generate SEO city landing pages for Relocamp.
